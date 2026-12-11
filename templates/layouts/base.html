@@ -14,9 +14,7 @@
     <link rel="stylesheet" href="{{ get_url(path='style/index.min.css') }}" />
   </head>
   <body>
-      {#{% include "components/topbar.html" %}#}
       {% block content %}{% endblock content %}
-      {% block sidebar %}{% endblock sidebar %}
       {% include "components/footer.html" %}
       {% include "components/bottombar.html" %}
       {% block script %}
