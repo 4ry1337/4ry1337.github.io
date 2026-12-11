@@ -1,4 +1,7 @@
 @use "../../variables" as *;
 @use "../../utilities" as *;
 
-.home {}
+// The hero fills the first screen, and its own padding clears the corner links.
+.home {
+  padding-top: 0;
+}

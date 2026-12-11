@@ -193,9 +193,9 @@
   &_sidebar {
     display: none;
     position: sticky;
-    top: calc(2 * var(--spacing));
+    top: var(--corner-space);
     height: min-content;
-    max-height: calc(100vh - 4 * var(--spacing));
+    max-height: calc(100vh - 2 * var(--corner-space));
     overflow: hidden auto;
 
     @include padding(4, "x");

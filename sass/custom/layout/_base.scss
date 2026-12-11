@@ -13,12 +13,7 @@ pre {
   /* Forces long words to break */
 }
 
-.bottombar {
-  position: fixed;
-  right: 0;
-  left: 0;
-  bottom: 20px;
-
-  display: flex;
-  justify-content: center;
+// Keeps the fixed corner links from covering the first and last lines.
+main {
+  padding-block: var(--corner-space);
 }

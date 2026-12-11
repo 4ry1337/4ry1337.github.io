@@ -13,26 +13,7 @@
     <link rel="stylesheet" href="{{ get_url(path='index.css', cachebust=true) }}" />
   </head>
   <body>
+      {% include "components/navigation.html" %}
       {% block content %}{% endblock content %}
-      {% include "components/footer.html" %}
-      {% include "components/bottombar.html" %}
-      {% block script %}
-      <script>
-        document.addEventListener("DOMContentLoaded", function () {
-          let currentPath = window.location.pathname;
-
-          const links = document.querySelectorAll(".navigation-link");
-
-          links.forEach((link) => {
-            const linkPath = new URL(link.href).pathname;
-            if (linkPath === currentPath) {
-              link.classList.add("active");
-            } else {
-              link.classList.remove("active");
-            }
-          });
-        });
-      </script>
-      {% endblock script %}
   </body>
 </html>

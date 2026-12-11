@@ -3,6 +3,9 @@
 :root {
   --radius: 1rem;
   --spacing: 0.25rem;
+  // Space the fixed corner links take at the top and the bottom of the screen.
+  --corner-inset: calc(4 * var(--spacing));
+  --corner-space: calc(18 * var(--spacing));
 
   --background: #ead8a4;
   --foreground: #2c2c2c; //#f68537;

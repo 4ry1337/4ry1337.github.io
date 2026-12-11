@@ -1,23 +1,25 @@
 @use "../../variables" as *;
 @use "../../utilities" as *;
 
-#footer {
+.contact {
+  min-height: 100dvh;
+  box-sizing: border-box;
+  display: flex;
+
   background-color: var(--secondary);
   color: var(--secondary-foreground);
-}
 
-.footer {
-  min-height: 100dvh;
-  @include padding(4, "x");
-  @include padding(24, "y");
+  &_body {
+    @include padding(4, "x");
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: end;
-  @include gap(16);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: end;
+    @include gap(16);
+  }
 
-  &_header {
+  &_title {
     @include fluid-size(17, 40);
     text-transform: uppercase;
   }
@@ -56,9 +58,10 @@
     }
   }
 
-  &_subtitle {
+  &_meta {
     display: flex;
     flex-direction: column;
+    align-items: center;
     @include gap(1);
   }
 }

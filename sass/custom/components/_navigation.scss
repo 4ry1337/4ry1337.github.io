@@ -1,0 +1,62 @@
+@use "../../variables" as *;
+@use "../../utilities" as *;
+
+.navigation_link {
+  position: fixed;
+  z-index: 10;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(10 * var(--spacing));
+  @include padding(4, "x");
+
+  @include border-full();
+  outline: none;
+  background-color: var(--background);
+  color: var(--foreground);
+  @include shadow-xs;
+
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover,
+  &[aria-current] {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  &:focus-visible {
+    @include ring(3px, oklch(from var(--ring) l c h / 0.8));
+  }
+
+  &.top-left {
+    top: var(--corner-inset);
+    left: var(--corner-inset);
+  }
+
+  &.top-right {
+    top: var(--corner-inset);
+    right: var(--corner-inset);
+  }
+
+  &.bottom-right {
+    bottom: var(--corner-inset);
+    right: var(--corner-inset);
+  }
+
+  &.bottom-left {
+    bottom: var(--corner-inset);
+    left: var(--corner-inset);
+  }
+}
+
+.navigation_emoji {
+  font-size: calc(6 * var(--spacing));
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation_link {
+    transition: none;
+  }
+}

@@ -1,0 +1,89 @@
+@use "../../variables" as *;
+@use "../../utilities" as *;
+
+.cv {
+  @include padding(4, "x");
+
+  &_header {
+    @include space(4, "y");
+    @include margin(10, "b");
+  }
+
+  &_title {
+    color: var(--secondary);
+  }
+
+  &_intro {
+    color: var(--muted-foreground);
+  }
+
+  &_panels {
+    display: grid;
+    grid-template-columns: 1fr;
+    @include gap(4);
+
+    @include md {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &_panel {
+    display: flex;
+    flex-direction: column;
+    @include gap(6);
+    min-height: clamp(20rem, 60dvh, 36rem);
+    @include padding(8);
+
+    @include rounded-xl;
+    outline: none;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    // Links set their own letter spacing, line height and weight. The panel resets them.
+    letter-spacing: normal;
+    line-height: 1.5;
+    font-weight: 400;
+
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--secondary);
+      color: var(--primary);
+    }
+
+    &:focus-visible {
+      @include ring(3px, var(--primary));
+    }
+  }
+
+  &_name {
+    @include fluid-size(24, 44);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--secondary);
+    transition: color 0.2s ease;
+
+    .cv_panel:hover &,
+    .cv_panel:focus-visible & {
+      color: var(--primary);
+    }
+  }
+
+  &_summary {
+    max-width: 32ch;
+  }
+
+  &_action {
+    margin-top: auto;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: var(--spacing);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv_panel,
+  .cv_name {
+    transition: none;
+  }
+}
