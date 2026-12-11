@@ -18,5 +18,8 @@
   --muted: #f2d991;
   --muted-foreground: #5f5f5f;
   --border: #c1ba99;
+  --input: var(--border);
   --ring: #afa87c;
+  --error: #cc2827;
+  --shadow-color: var(--foreground);
 }

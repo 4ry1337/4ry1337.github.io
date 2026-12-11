@@ -32,7 +32,7 @@ input {
     @include ring(3px, oklch(from var(--ring) l c h / 0.5));
   }
 
-  &:area-invalid {
+  &[aria-invalid="true"] {
     border-color: var(--error);
     @include ring(2px, oklch(from var(--error) l c h / 0.2));
   }
@@ -78,7 +78,7 @@ textarea {
     @include ring(3px, oklch(from var(--ring) l c h / 0.5));
   }
 
-  &:aria-invalid {
+  &[aria-invalid="true"] {
     border-color: var(--error);
     @include ring(2px, oklch(from var(--error) l c h / 0.2));
   }
