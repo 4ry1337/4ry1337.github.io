@@ -1,0 +1,17 @@
+@use "../../variables" as *;
+@use "../../utilities" as *;
+
+.background {
+  @include margin(16, "y");
+  @include space(8, "y");
+
+  >.header {
+    @include padding(4, "x");
+    color: var(--secondary)
+  }
+
+  >.body {
+    @include padding(4, "x");
+    @include space(4, "y");
+  }
+}

@@ -9,7 +9,6 @@
 
   packages = with pkgs; [
     zola
-    dart-sass
     nixfmt
     taplo
     typos-lsp

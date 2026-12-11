@@ -4,7 +4,7 @@ title = "Rakhat Yskak"
 description = ""
 default_language = "en"
 
-compile_sass = false
+compile_sass = true
 minify_html = true
 author = "Rakhat Yskak"
 generate_sitemap = true
