@@ -2,52 +2,72 @@ name: Build and Deploy Static Site
 
 on:
   push:
-    branches: 
+    branches:
       - "main"
   pull_request:
     types: [opened, synchronize, reopened]
-    branches: 
+    branches:
       - "main"
+  # Started by the notes repo when a CV source file changes.
+  workflow_dispatch:
 
-env:
-  CARGO_TERM_COLOR: always
-
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out the repository code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+      - name: Check out the CV sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: 4ry1337/notes
+          token: ${{ secrets.NOTES_READ_TOKEN }}
+          path: notes
+          sparse-checkout: Job/CVs
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - name: Install RenderCV
+        run: pip install "rendercv[full]==2.8"
+      # RenderCV resolves a relative output path against the YAML file's folder.
+      - name: Render the CVs
+        run: |
+          rendercv render notes/Job/CVs/swe.yaml -o "$RUNNER_TEMP/rendercv-swe" \
+            --pdf-path "$GITHUB_WORKSPACE/static/cv/Rakhat_Yskak_CV_SWE.pdf" -nomd -nohtml -nopng
+          rendercv render notes/Job/CVs/cuda.yaml -o "$RUNNER_TEMP/rendercv-cuda" \
+            --pdf-path "$GITHUB_WORKSPACE/static/cv/Rakhat_Yskak_CV_CUDA.pdf" -nomd -nohtml -nopng
       - name: Build Static Site
         uses: shalzz/zola-deploy-action@67789514e71b810b2d6a1ec9c19a7f76fc51d670 # master, Zola 0.23.6
         env:
-          PAGES_BRANCH: gh-pages
-          BUILD_DIR: .
-          TOKEN: ${{ secrets.TOKEN }}
           BUILD_ONLY: true
-      - name: Setup Pages
-        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - name: Upload artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
-          path: './public'
+          path: "./public"
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    # One deployment at a time. A running deployment is never cancelled.
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

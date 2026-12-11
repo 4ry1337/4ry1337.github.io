@@ -1,5 +1,8 @@
 /public
 
+# CV PDFs, rendered in CI from the notes repo
+/static/cv/
+
 # Devenv
 .devenv*
 devenv.local.nix
