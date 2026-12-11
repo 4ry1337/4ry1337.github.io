@@ -17,3 +17,10 @@ pre {
 main {
   padding-block: var(--corner-space);
 }
+
+// The site stops at the md width, so that wide screens keep a short reading column.
+.container {
+  @include lg {
+    max-width: $breakpoint-md;
+  }
+}

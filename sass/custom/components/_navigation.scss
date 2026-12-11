@@ -8,8 +8,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: calc(10 * var(--spacing));
-  @include padding(4, "x");
+  // One box for all four links. The height stays below --corner-space minus --corner-inset.
+  width: calc(32 * var(--spacing));
+  height: calc(12 * var(--spacing));
 
   @include border-full();
   outline: none;
