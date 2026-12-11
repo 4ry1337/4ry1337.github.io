@@ -1,9 +1,0 @@
-{% set personal = load_data(path="content/1_personal.toml", format="toml") %}
-
-<section class="background">
-  <h3 class="header">About me</h3>
-  <div class="body">
-    <p>{{ personal.summary }}</p>
-    {% include "widgets/skills.html" %}
-  </div>
-</section>

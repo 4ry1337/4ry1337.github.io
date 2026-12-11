@@ -12,18 +12,6 @@
 
   >.body {
     @include padding(4, "x");
-
-    display: grid;
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-    @include gap(12);
-
-    @include sm {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-
-    >p {
-      @include padding(6, "r");
-    }
+    @include space(4, "y");
   }
 }

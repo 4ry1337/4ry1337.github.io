@@ -1,14 +1,38 @@
 {% extends "layouts/base.html" %}
 
 {% block content %}
+{% set notes = get_section(path="note/_index.md") %}
 
 <main class="container home">
-  {% include "widgets/hero.html" %}
-  {% include "widgets/background-and-skills.html" %}
-  {% include "widgets/experience.html" %}
-  {% include "widgets/projects.html" %}
-  {% include "widgets/education.html" %}
-  {% include "widgets/activity.html" %}
+  <div class="hero">
+    <div class="hero_top">
+      <p>{{ section.extra.city }}</p>
+      <p>{{ section.extra.country }}</p>
+    </div>
+    <div class="hero_mid">
+      <h1>{{ config.author }}</h1>
+      <h2>{{ section.extra.role }}</h2>
+    </div>
+  </div>
+
+  <section class="background">
+    <h3 class="header">About me</h3>
+    <div class="body">{{ section.content | safe }}</div>
+  </section>
+
+  <section class="notes">
+    <div class="notes_header">
+      <h3 class="notes_title">Latest notes</h3>
+      <h5 class="notes_description"><a class="underline" href="{{ notes.permalink | safe }}">All notes</a></h5>
+    </div>
+    <div class="notes_list">
+      {% for page in notes.pages %}
+      {% if loop.index <= 3 %}
+      {% include "components/note-card.html" %}
+      {% endif %}
+      {% endfor %}
+    </div>
+  </section>
 </main>
 
 {% endblock content %}

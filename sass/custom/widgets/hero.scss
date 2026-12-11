@@ -29,10 +29,4 @@
       color: var(--secondary);
     }
   }
-
-  &_bot {
-    grid-area: "bot";
-    display: flex;
-    flex-direction: column;
-  }
 }

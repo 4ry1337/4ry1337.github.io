@@ -13,31 +13,7 @@
     </div>
     <div class="notes_list">
       {% for page in section.pages %}
-      <a class="card notes_item" href="{{ page.permalink | safe }}">
-        <hgroup class="card_header">
-          <h3 class="card_title">{{ page.title }}</h3>
-          <div class="card_description">
-            {% if page.description %}
-            <p>{{ page.description }}</p>
-            {% endif %}
-          </div>
-          <div class="card_action">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right-icon lucide-arrow-up-right"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-          </div>
-        </hgroup>
-        <div class="card_content">
-          <div class="note_meta">
-            <div>
-              <div class="label">Published</div>
-              <div class="value">{{ page.date | date(format="%d %b %Y")}}</div>
-            </div>
-            <div>
-              <div class="label">Read time</div>
-              <div class="value">{{ page.reading_time }} min</div>
-            </div>
-          </div>
-        </div>
-      </a>
+      {% include "components/note-card.html" %}
       {% endfor %}
     </div>
   </div>

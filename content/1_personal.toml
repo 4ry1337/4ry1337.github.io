@@ -1,8 +1,0 @@
-name = "Rakhat Yskak"
-title = "Software Engineer"
-address.city = "Astana"
-address.country = "Kazakhstan"
-citizenship = "Kazakhstani"
-summary = """
-Software engineer experienced in systems programming, backend development, and GPU computing, building industrial-scale production systems at Kazakhstan's #1 IT company by tax revenue. Willing to relocate, Kazakhstani citizen.
-"""
