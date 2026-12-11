@@ -1,7 +1,7 @@
 @use "../../variables" as *;
 @use "../../utilities" as *;
 
-// The hero fills the first screen, and its own padding clears the corner links.
+// The home page is only the hero, and the hero padding clears the corner links.
 .home {
-  padding-top: 0;
+  padding-block: 0;
 }

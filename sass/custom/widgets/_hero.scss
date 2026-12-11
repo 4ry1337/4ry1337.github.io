@@ -5,6 +5,7 @@
   @include padding(24, "y");
 
   min-height: 100dvh;
+  box-sizing: border-box;
   @include padding(2.5, "x");
 
   display: grid;
@@ -12,15 +13,14 @@
   place-items: center;
   text-align: center;
 
-
   &_top {
-    grid-area: "top";
+    grid-area: top;
     display: flex;
     flex-direction: column;
   }
 
   &_mid {
-    grid-area: "mid";
+    grid-area: mid;
     display: flex;
     flex-direction: column;
     @include gap(5);
@@ -28,5 +28,11 @@
     &>h1 {
       color: var(--secondary);
     }
+  }
+
+  &_bot {
+    grid-area: bot;
+    max-width: 48ch;
+    @include space(2, "y");
   }
 }
