@@ -8,7 +8,7 @@ tags = ["Testing", "TDD", "Software Engineering", "Code Quality", "Test Coverage
 
 # Introduction
 
-Recently, I was writing some pet project by TDD (test driven development) and I noticed that I have  changed my way of thinking about tests. We all knew that tests are vital, they make our program safe and reliable, but do you write tests with full coverage? have you ever written with full covarage? why it is frustrating to write test? and why you might feel that tests are waste of time?
+Recently, I was writing some pet project by TDD (test driven development) and I noticed that I have  changed my way of thinking about tests. We all knew that tests are vital, they make our program safe and reliable, but do you write tests with full coverage? have you ever written with full coverage? why it is frustrating to write test? and why you might feel that tests are waste of time?
 
 All tests start in the same way: an empty file, a world of possibilities.\
 You go in, you add the first test. Easy, done.\

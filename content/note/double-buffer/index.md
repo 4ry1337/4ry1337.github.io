@@ -87,7 +87,7 @@ private:
 Almost every graphics API uses double buffering. Moreover, modern games even
 have triple-buffering, as name suggest they swap 3 buffers. However, there is
 input lag. As a finishing words I want to present some of the work I have done
-folling with pattern:
+following this pattern:
 
 [game-of-life](https://github.com/4ry1337/mini-projects/tree/master/game-of-life):
 <video width="100%" height="100%" muted loop autoplay>
