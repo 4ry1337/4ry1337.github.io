@@ -96,3 +96,17 @@ h6 {
 p {
   font-weight: 400
 }
+
+/* links */
+
+// Links from Markdown have no class. Component links (buttons, cards, nav) do,
+// so they keep their own look.
+a:not([class]) {
+  color: var(--muted-foreground);
+  text-underline-offset: var(--spacing);
+
+  &:hover {
+    color: var(--foreground);
+    text-decoration: underline;
+  }
+}
