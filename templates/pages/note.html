@@ -1,19 +1,14 @@
 {% extends "layouts/base.html" %}
 
 {% block title %}
-{#- The length checks sit here because every note renders this block once.
-    Readers scan the first words of a title, and search results cut long titles and
-    descriptions. The header also has to fit one screen. -#}
+{#- The title check sits here because every note renders this block once.
+    Readers scan the first words of a title, search results cut long titles,
+    and the header has to fit one screen. base.html checks the description. -#}
 {%- if page.title | length > 50 -%}
 {{ throw(message="Note title is over 50 characters: " ~ page.relative_path) }}
-{%- endif -%}
-{%- if page.description and page.description | length > 160 -%}
-{{ throw(message="Note description is over 160 characters: " ~ page.relative_path) }}
 {%- endif %}
 {{ page.title }} | {{ super() }}
 {% endblock title %}
-
-{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
 
 {% block scripts %}
 <script src="{{ get_url(path='js/share.js', cachebust=true) }}" defer></script>

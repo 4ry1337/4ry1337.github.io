@@ -7,7 +7,17 @@
     <meta http-equiv="Content-Language" content="en_US" />
     <meta name="author" content="{{ config.author }}">
     <meta name="google-site-verification" content="mLkCldTT57DKAxUdGn2FbT7sPQflGNd81uU4P8hot1A" />
-    <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+    {#- One place picks the description: the page's, the section's, a tag's or the tag
+        index's, then the site's. Search results cut descriptions near 160 characters. -#}
+    {%- set description = config.description -%}
+    {%- if section is defined and section.description -%}{%- set description = section.description -%}{%- endif -%}
+    {%- if page is defined and page.description -%}{%- set description = page.description -%}{%- endif -%}
+    {%- if terms is defined -%}{%- set description = "All tags in the notes by " ~ config.author ~ "." -%}{%- endif -%}
+    {%- if term is defined -%}{%- set description = "Notes by " ~ config.author ~ " tagged " ~ term.name ~ "." -%}{%- endif -%}
+    {%- if description | length > 160 -%}
+    {{ throw(message="Description is over 160 characters: " ~ current_path) }}
+    {%- endif %}
+    <meta name="description" content="{{ description }}">
     <title>{% block title %}{{ config.title }}{% endblock title %}</title>
     <link rel="stylesheet" href="{{ get_url(path='fonts/IosevkaWeb/IosevkaWeb.css') }}" />
     <link rel="stylesheet" href="{{ get_url(path='index.css', cachebust=true) }}" />
