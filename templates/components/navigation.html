@@ -1,19 +1,19 @@
 {#- Zola does not set current_path on every template, for example on 404.html. -#}
 {%- set path = current_path | default(value="") -%}
 <nav class="navigation" aria-label="Main">
-  <a class="navigation_link top-left" href="{{ get_url(path='/') }}" aria-label="Home"
+  <a class="button outline navigation_link top-left" href="{{ get_url(path='/') }}" aria-label="Home"
      {% if path == "/" %}aria-current="page"{% endif %}>
     <span class="navigation_emoji" aria-hidden="true">🐈</span>
   </a>
-  <a class="navigation_link top-right" href="{{ get_url(path='note/') }}"
+  <a class="button outline navigation_link top-right" href="{{ get_url(path='note/') }}"
      {% if path == "/note/" %}aria-current="page"{% elif path is starting_with(pat="/note/") %}aria-current="true"{% endif %}>
     Notes
   </a>
-  <a class="navigation_link bottom-right" href="{{ get_url(path='cv/') }}"
+  <a class="button outline navigation_link bottom-right" href="{{ get_url(path='cv/') }}"
      {% if path == "/cv/" %}aria-current="page"{% endif %}>
     CV
   </a>
-  <a class="navigation_link bottom-left" href="{{ get_url(path='contact/') }}"
+  <a class="button outline navigation_link bottom-left" href="{{ get_url(path='contact/') }}"
      {% if path == "/contact/" %}aria-current="page"{% endif %}>
     Contact
   </a>
