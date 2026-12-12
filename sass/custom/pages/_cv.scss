@@ -4,16 +4,19 @@
 .cv {
   @include padding(4, "x");
 
-  &_header {
-    @include space(4, "y");
-    @include margin(10, "b");
-  }
-
+  // Hidden on screen. Screen readers still need one h1 for the page.
   &_title {
-    color: var(--secondary);
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   &_intro {
+    @include margin(6, "t");
+    text-align: center;
     color: var(--muted-foreground);
   }
 

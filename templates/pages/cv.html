@@ -6,10 +6,7 @@
 
 {% block content %}
 <main class="container cv">
-  <header class="cv_header">
-    <h1 class="cv_title">{{ page.title }}</h1>
-    <div class="cv_intro">{{ page.content | safe }}</div>
-  </header>
+  <h1 class="cv_title">{{ page.title }}</h1>
   <div class="cv_panels">
     {% for cv in page.extra.cvs %}
     <a class="cv_panel" href="{{ get_url(path=cv.file) }}">
@@ -19,5 +16,6 @@
     </a>
     {% endfor %}
   </div>
+  <div class="cv_intro">{{ page.content | safe }}</div>
 </main>
 {% endblock content %}
