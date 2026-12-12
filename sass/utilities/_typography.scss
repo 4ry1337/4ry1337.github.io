@@ -1,22 +1,23 @@
 @use "sass:math";
 @use "../variables" as *;
 
-@mixin fluid-size($min_multiplier, $max_multiplier) {
-  $min_viewport: 30rem;
-  $max_viewport: $breakpoint-xl;
-  $viewport_offset: math.div($min_viewport, 100);
+$fluid-min-viewport: 30rem;
+$fluid-max-viewport: $breakpoint-xl;
 
-  $min_size: $min_multiplier * 1rem;
-  $max_size: $max_multiplier * 1rem;
+// Grows the font size in a straight line from $min at the min viewport to $max at
+// the max viewport (Utopia's clamp formula). Rem keeps the user's font size setting.
+@mixin fluid-font-size($min, $max) {
+  @if math.unit($min) != "rem" or math.unit($max) != "rem" {
+    @error "fluid-font-size needs rem values, got #{$min} and #{$max}.";
+  }
+  @if $min >= $max {
+    @error "fluid-font-size needs $min < $max, got #{$min} and #{$max}. Use font-size for a fixed size.";
+  }
 
-  $delta: (
-    $max_multiplier - $min_multiplier) * 1rem;
-  $linear_factor: math.div(100 * $delta, $max_viewport - $min_viewport
-  );
+  $slope: math.div($max - $min, $fluid-max-viewport - $fluid-min-viewport);
+  $intercept: $min - $fluid-min-viewport * $slope;
 
-font-size: clamp(calc(#{$min_multiplier} * var(--spacing)),
-  calc(#{$min_multiplier} * var(--spacing) + (1vw - #{$viewport_offset}) * #{$linear_factor}),
-  calc(#{$max_multiplier} * var(--spacing)));
+  font-size: clamp(#{$min}, #{$intercept} + #{$slope * 100}vw, #{$max});
 }
 
 @mixin line-clamp($number) {

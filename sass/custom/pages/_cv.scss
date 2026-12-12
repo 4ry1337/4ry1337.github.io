@@ -60,7 +60,7 @@
   }
 
   &_name {
-    @include fluid-size(24, 44);
+    @include fluid-font-size(6rem, 11rem);
     line-height: 0.9;
     letter-spacing: -0.03em;
     color: var(--secondary);

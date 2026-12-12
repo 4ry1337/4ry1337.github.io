@@ -23,31 +23,31 @@ body {
 /* font size */
 
 h1 {
-  @include fluid-size(12, 17);
+  @include fluid-font-size(3rem, 4.25rem);
 }
 
 h2 {
-  @include fluid-size(10, 13);
+  @include fluid-font-size(2.5rem, 3.25rem);
 }
 
 h3 {
-  @include fluid-size(8, 10);
+  @include fluid-font-size(2rem, 2.5rem);
 }
 
 h4 {
-  @include fluid-size(6, 7);
+  @include fluid-font-size(1.5rem, 1.75rem);
 }
 
 h5 {
-  @include fluid-size(5, 5);
+  font-size: 1.25rem;
 }
 
 h6 {
-  @include fluid-size(4, 4);
+  font-size: 1rem;
 }
 
 p {
-  @include fluid-size(4, 5);
+  @include fluid-font-size(1rem, 1.25rem);
 }
 
 /* line height */

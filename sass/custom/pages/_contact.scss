@@ -17,7 +17,7 @@
   }
 
   &_title {
-    @include fluid-size(17, 40);
+    @include fluid-font-size(4.25rem, 10rem);
     text-transform: uppercase;
     color: var(--secondary);
   }
