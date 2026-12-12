@@ -295,6 +295,39 @@
     }
   }
 
+  // The contents card holds two lists: the headings of this note, and its tags.
+  &_guide {
+    &-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: normal;
+      @include margin(3, "b");
+    }
+
+    // A line marks the start of the second list, which leaves the page.
+    &-tags {
+      border-top: 1px solid var(--border);
+      @include padding(6, "t");
+    }
+  }
+
+  &_tags {
+    display: flex;
+    flex-wrap: wrap;
+    @include gap(2);
+
+    // The sidebar is narrow, so a long tag wraps and stays inside the card.
+    // A button keeps its text on one line everywhere else.
+    .button {
+      white-space: normal;
+      height: auto;
+      min-height: calc(var(--spacing) * 8);
+      @include padding(1.5, "y");
+      line-height: 1.25;
+      text-align: center;
+    }
+  }
+
   &_footer {
     @include padding(4, "x");
   }

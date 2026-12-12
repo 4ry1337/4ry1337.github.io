@@ -1,8 +1,9 @@
-{#- The note page shows this list twice: above the note on narrow screens, and
+{#- The note page shows this card twice: above the note on narrow screens, and
     in the sidebar on wide screens. CSS shows only one of them. One partial
-    keeps both places the same. -#}
-<div class="card">
-  <div class="card_content">
+    keeps both places the same. The card has no ids, because it is on the page twice. -#}
+<div class="card note_guide">
+  <section class="card_content">
+    <h2 class="note_guide-title">Contents</h2>
     <nav class="note_navigation" aria-label="Contents">
       <ul>
         <li><a href="#">Top</a></li>
@@ -26,5 +27,17 @@
         <li><a href="#article_footer">End</a></li>
       </ul>
     </nav>
-  </div>
+  </section>
+  {% if page.taxonomies.tags %}
+  <section class="card_content note_guide-tags">
+    <h2 class="note_guide-title">Tags</h2>
+    <ul class="note_tags">
+      {% for tag in page.taxonomies.tags %}
+      <li>
+        <a class="button sm outline" href="{{ get_taxonomy_url(kind='tags', name=tag) | safe }}">{{ tag }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 </div>
