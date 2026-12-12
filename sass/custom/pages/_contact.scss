@@ -2,7 +2,7 @@
 @use "../../utilities" as *;
 
 .contact {
-  // The body fills main, so its content sits at the bottom of the screen.
+  // The body fills main, so its content sits in the vertical center of the screen.
   &_body {
     flex-grow: 1;
     @include padding(4, "x");
@@ -10,7 +10,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: end;
+    justify-content: center;
     @include gap(16);
   }
 
