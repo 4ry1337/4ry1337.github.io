@@ -20,13 +20,16 @@
     color: var(--muted-foreground);
   }
 
+  // minmax(0, 1fr): a plain 1fr column grows to fit its longest word, so the cards
+  // got different widths. Equal rows give stacked cards the same height.
   &_panels {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
     @include gap(4);
 
     @include md {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
@@ -59,8 +62,10 @@
     }
   }
 
+  // 9.5rem is the largest size at which a four-letter name fits in half of the
+  // md-wide page, so the name never goes outside its card.
   &_name {
-    @include fluid-font-size(6rem, 11rem);
+    @include fluid-font-size(6rem, 9.5rem);
     line-height: 0.9;
     letter-spacing: -0.03em;
     color: var(--secondary);
