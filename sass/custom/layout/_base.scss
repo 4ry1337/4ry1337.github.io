@@ -4,6 +4,13 @@
 // The page frame for every page: main fills the screen above the footer, so a short
 // page fits one screen and the footer stays at the bottom. A page that wants the
 // whole screen grows one child of main. No page sets its own screen height.
+// A link to a heading stops the heading below the top corner links, not under them,
+// and a focused item at the bottom stays above the bottom corner links (WCAG C43).
+html {
+  scroll-padding-top: calc(var(--corner-space) + env(safe-area-inset-top, 0px));
+  scroll-padding-bottom: calc(var(--corner-space) + env(safe-area-inset-bottom, 0px));
+}
+
 body {
   color: var(--foreground);
   background-color: var(--background);
