@@ -3,15 +3,17 @@
 {% block content %}
 <main class="container cv">
   <h1 class="cv_title">{{ page.title }}</h1>
-  <div class="cv_panels">
-    {% for cv in page.extra.cvs %}
-    <a class="cv_panel" href="{{ get_url(path=cv.file) }}">
-      <h2 class="cv_name">{{ cv.name }}</h2>
-      <p class="cv_summary">{{ cv.summary }}</p>
-      <span class="cv_action">Open the PDF</span>
-    </a>
-    {% endfor %}
+  <div class="cv_body">
+    <div class="cv_panels">
+      {% for cv in page.extra.cvs %}
+      <a class="cv_panel" href="{{ get_url(path=cv.file) }}">
+        <h2 class="cv_name">{{ cv.name }}</h2>
+        <p class="cv_summary">{{ cv.summary }}</p>
+        <span class="cv_action">Open the PDF</span>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="cv_intro">{{ page.content | safe }}</div>
   </div>
-  <div class="cv_intro">{{ page.content | safe }}</div>
 </main>
 {% endblock content %}

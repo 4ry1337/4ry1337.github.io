@@ -2,7 +2,15 @@
 @use "../../utilities" as *;
 
 .cv {
-  @include padding(4, "x");
+  // The body fills main, so its content sits in the vertical center of the screen.
+  &_body {
+    flex-grow: 1;
+    @include padding(4, "x");
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
 
   // Hidden on screen. Screen readers still need one h1 for the page.
   &_title {
