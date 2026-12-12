@@ -1,0 +1,5 @@
+// Hides an element but keeps its space in the layout, like Tailwind's invisible.
+// Screen readers also skip it.
+.invisible {
+  visibility: hidden;
+}
