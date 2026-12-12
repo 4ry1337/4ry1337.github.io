@@ -5,8 +5,7 @@
 {% endblock scripts %}
 
 {% block content %}
-<main class="container">
-  <div class="note">
+<main class="container note">
     <header class="note_header">
       <h1 class="note_title">{{ page.title }}</h1>
       {% if page.description %}
@@ -21,17 +20,19 @@
           <div class="label">Read time</div>
           <div class="value">{{ page.reading_time }} min</div>
         </div>
+        <div>
+          {#- The invisible label takes the same height as the other labels,
+              so the Share button lines up with the values. -#}
+          <div class="label invisible">Actions</div>
+          {% include "components/share-button.html" %}
+        </div>
       </div>
     </header>
     <div class="note_layout">
       <div class="note_body">
-        <details class="card note_contents">
-          <summary class="card_content">Contents</summary>
-          <div class="card_content">
-            {% include "components/note-contents.html" %}
-            {% include "components/share-button.html" %}
-          </div>
-        </details>
+        <div class="note_contents">
+          {% include "components/note-contents.html" %}
+        </div>
         <article id="article_content" class="note_content">
           {{ page.content | safe }} 
         </article>
@@ -52,14 +53,8 @@
         </footer>
       </div>
       <aside class="note_sidebar">
-        <div class="card">
-          <div class="card_content">
-            {% include "components/note-contents.html" %}
-          </div>
-        </div>
-        {% include "components/share-button.html" %}
+        {% include "components/note-contents.html" %}
       </aside>
     </div>
-  </div>
 </main>
 {% endblock content %}

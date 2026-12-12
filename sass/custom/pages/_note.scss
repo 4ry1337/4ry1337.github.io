@@ -2,12 +2,31 @@
 @use "../../utilities" as *;
 
 .note {
-  @include margin(16, "y");
-  @include space(16, "y");
+  // From tablet width, the header fills the first screen and clears the
+  // corner links with its own padding, so main does not pad the top.
+  @include md {
+    padding-top: 0;
+  }
 
   &_header {
     @include padding(4, "x");
     @include space(8, "y");
+    @include margin(16, "b");
+
+    // The title, description and meta fill the first screen, centered vertically.
+    // svh, not dvh: the height stays the same when a toolbar shows or hides.
+    @include md {
+      min-height: 100svh;
+      box-sizing: border-box;
+      padding-top: calc(var(--corner-space) + env(safe-area-inset-top, 0px));
+      padding-bottom: var(--corner-space);
+      // The screen edge separates the header from the note, so no margin.
+      margin-bottom: 0;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
   }
 
   &_title {
@@ -190,32 +209,9 @@
     }
   }
 
-  // The contents list for screens without room for the sidebar.
-  // It starts collapsed, so that the note text stays near the top.
+  // The place above the note, for screens without room for the sidebar.
   &_contents {
-    // Block, not the flex of .card: not every browser supports flex on details.
-    display: block;
-    @include margin(4, "x");
-    @include padding(4, "y");
-
-    summary {
-      font-weight: 600;
-      cursor: pointer;
-      @include border-radius(0.5);
-      outline: none;
-
-      &:focus-visible {
-        @include ring(3px, oklch(from var(--ring) l c h / 0.8));
-      }
-    }
-
-    &[open] summary {
-      @include margin(4, "b");
-    }
-
-    .share {
-      @include margin(4, "t");
-    }
+    @include padding(4, "x");
 
     @include xl {
       display: none;
@@ -230,13 +226,12 @@
     max-height: calc(100vh - 2 * var(--corner-space));
     // Border-box keeps the padding inside max-height, clear of the corner links.
     box-sizing: border-box;
-    // A long list scrolls. The padding gives the hover scale, the focus ring
-    // and the card shadow room inside the scroll box, so they are not clipped.
+    // A long list scrolls. The padding gives the card shadow room inside the
+    // scroll box, so it is not clipped.
     overflow: hidden auto;
 
     @include padding(4, "x");
     @include padding(2, "y");
-    @include space(4, "y");
 
     @include xl {
       display: block;

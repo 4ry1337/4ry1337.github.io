@@ -1,25 +1,30 @@
-{#- The note page shows this list twice: collapsed above the note on narrow
-    screens, and in the sidebar on wide screens. CSS shows only one of them. -#}
-<nav class="note_navigation" aria-label="Contents">
-  <ul>
-    <li><a href="#">Top</a></li>
-    {% for h1 in page.toc %}
-    <li>
-      <a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
-      {% if h1.children %}
+{#- The note page shows this list twice: above the note on narrow screens, and
+    in the sidebar on wide screens. CSS shows only one of them. One partial
+    keeps both places the same. -#}
+<div class="card">
+  <div class="card_content">
+    <nav class="note_navigation" aria-label="Contents">
       <ul>
-        {% for h2 in h1.children %}
+        <li><a href="#">Top</a></li>
+        {% for h1 in page.toc %}
         <li>
-          <a href="{{ h2.permalink | safe }}">{{ h2.title }}</a>
+          <a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
+          {% if h1.children %}
+          <ul>
+            {% for h2 in h1.children %}
+            <li>
+              <a href="{{ h2.permalink | safe }}">{{ h2.title }}</a>
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
         </li>
         {% endfor %}
+        {% if page.extra.sources %}
+        <li><a href="#sources">Sources</a></li>
+        {% endif %}
+        <li><a href="#article_footer">End</a></li>
       </ul>
-      {% endif %}
-    </li>
-    {% endfor %}
-    {% if page.extra.sources %}
-    <li><a href="#sources">Sources</a></li>
-    {% endif %}
-    <li><a href="#article_footer">End</a></li>
-  </ul>
-</nav>
+    </nav>
+  </div>
+</div>
