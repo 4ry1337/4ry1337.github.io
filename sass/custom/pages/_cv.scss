@@ -36,9 +36,8 @@
   &_panel {
     display: flex;
     flex-direction: column;
-    @include gap(6);
-    min-height: clamp(20rem, 60dvh, 36rem);
-    @include padding(8);
+    @include gap(4);
+    @include padding(6);
 
     @include rounded-xl;
     outline: none;
