@@ -1,5 +1,11 @@
 @use "../variables" as *;
 
+@mixin xs {
+  @media screen and (min-width: $breakpoint-xs) {
+    @content;
+  }
+}
+
 @mixin sm {
   @media screen and (min-width: $breakpoint-sm) {
     @content;
