@@ -39,23 +39,23 @@
 
     @include rounded-xl;
     outline: none;
-    background-color: var(--primary);
-    color: var(--primary-foreground);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--card-foreground);
     // Links set their own letter spacing, line height and weight. The panel resets them.
     letter-spacing: normal;
     line-height: 1.5;
     font-weight: 400;
 
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: border-color 0.2s ease;
 
     &:hover,
     &:focus-visible {
-      background-color: var(--secondary);
-      color: var(--primary);
+      border-color: var(--secondary);
     }
 
     &:focus-visible {
-      @include ring(3px, var(--primary));
+      @include ring(3px, oklch(from var(--ring) l c h / 0.8));
     }
   }
 
@@ -64,12 +64,6 @@
     line-height: 0.9;
     letter-spacing: -0.03em;
     color: var(--secondary);
-    transition: color 0.2s ease;
-
-    .cv_panel:hover &,
-    .cv_panel:focus-visible & {
-      color: var(--primary);
-    }
   }
 
   &_summary {
@@ -85,8 +79,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cv_panel,
-  .cv_name {
+  .cv_panel {
     transition: none;
   }
 }
