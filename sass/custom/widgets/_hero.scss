@@ -13,6 +13,9 @@
   place-items: center;
   text-align: center;
 
+  // The name sizes itself to this width.
+  container-type: inline-size;
+
   &_top {
     grid-area: top;
     display: flex;
@@ -25,7 +28,13 @@
     flex-direction: column;
     @include gap(5);
 
+    // Same look as the title of the Contact page, but the name is longer and does
+    // not wrap, so it fills the hero width instead of the Contact size steps.
+    // Iosevka is monospace and each glyph is 0.5em wide, so the name is
+    // --name-length / 2 em wide. The 10rem cap is the Contact title maximum.
     &>h1 {
+      font-size: min(10rem, 200cqi / var(--name-length));
+      text-transform: uppercase;
       color: var(--secondary);
     }
 
