@@ -16,9 +16,32 @@
     {%- if term is defined -%}{%- set description = "Notes by " ~ config.author ~ " tagged " ~ term.name ~ "." -%}{%- endif -%}
     {%- if description | length > 160 -%}
     {{ throw(message="Description is over 160 characters: " ~ current_path) }}
-    {%- endif %}
+    {%- endif -%}
+
+    {#- One place picks the page's own name. The home page has none, so it shows only
+        the site title. Readers scan the first words of a title, search results cut
+        long titles, and a note header has to fit one screen. -#}
+    {%- set name = "" -%}
+    {%- if section is defined and section.title -%}{%- set name = section.title -%}{%- endif -%}
+    {%- if page is defined and page.title -%}{%- set name = page.title -%}{%- endif -%}
+    {%- if terms is defined -%}{%- set name = "Tags" -%}{%- endif -%}
+    {%- if term is defined -%}{%- set name = "Notes tagged " ~ term.name -%}{%- endif -%}
+    {%- if name | length > 50 -%}
+    {{ throw(message="Title is over 50 characters: " ~ current_path) }}
+    {%- endif -%}
+    {%- if name -%}{%- set title = name ~ " | " ~ config.title -%}{%- else -%}{%- set title = config.title -%}{%- endif %}
     <meta name="description" content="{{ description }}">
-    <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+    <title>{{ title }}</title>
+    <meta property="og:site_name" content="{{ config.title }}">
+    <meta property="og:title" content="{% if name %}{{ name }}{% else %}{{ config.title }}{% endif %}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:url" content="{{ current_url }}">
+    {%- if page is defined and page.date %}
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="{{ page.date }}">
+    {%- else %}
+    <meta property="og:type" content="website">
+    {%- endif %}
     <link rel="stylesheet" href="{{ get_url(path='fonts/IosevkaWeb/IosevkaWeb.css') }}" />
     <link rel="stylesheet" href="{{ get_url(path='index.css', cachebust=true) }}" />
     {% block scripts %}{% endblock scripts %}

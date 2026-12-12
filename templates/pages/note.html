@@ -1,15 +1,5 @@
 {% extends "layouts/base.html" %}
 
-{% block title %}
-{#- The title check sits here because every note renders this block once.
-    Readers scan the first words of a title, search results cut long titles,
-    and the header has to fit one screen. base.html checks the description. -#}
-{%- if page.title | length > 50 -%}
-{{ throw(message="Note title is over 50 characters: " ~ page.relative_path) }}
-{%- endif %}
-{{ page.title }} | {{ super() }}
-{% endblock title %}
-
 {% block scripts %}
 <script src="{{ get_url(path='js/share.js', cachebust=true) }}" defer></script>
 {% endblock scripts %}
