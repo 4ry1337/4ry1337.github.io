@@ -42,6 +42,8 @@
     {%- else %}
     <meta property="og:type" content="website">
     {%- endif %}
+    {#- The cat from the corner link. Each system draws the emoji with its own font. -#}
+    <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml" />
     <link rel="stylesheet" href="{{ get_url(path='fonts/IosevkaWeb/IosevkaWeb.css') }}" />
     <link rel="stylesheet" href="{{ get_url(path='index.css', cachebust=true) }}" />
     {% block scripts %}{% endblock scripts %}
