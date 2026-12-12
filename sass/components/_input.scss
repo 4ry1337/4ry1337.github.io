@@ -37,7 +37,7 @@ input {
     @include ring(2px, oklch(from var(--error) l c h / 0.2));
   }
 
-  &::file {
+  &::file-selector-button {
     color: var(--foreground);
     display: inline-flex;
     height: calc(var(--spacing) * 7);
