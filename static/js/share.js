@@ -2,11 +2,12 @@
 // such as most desktop browsers, copy the link instead.
 const FEEDBACK_MS = 2000;
 
+// Changes only the label, so the icon in the button stays.
 function showFeedback(button, text) {
-  const label = button.dataset.label;
-  button.textContent = text;
+  const label = button.querySelector("[data-share-label]");
+  label.textContent = text;
   setTimeout(() => {
-    button.textContent = label;
+    label.textContent = button.dataset.label;
   }, FEEDBACK_MS);
 }
 
@@ -32,7 +33,7 @@ async function share(button) {
 }
 
 for (const button of document.querySelectorAll("[data-share]")) {
-  button.dataset.label = button.textContent;
+  button.dataset.label = button.querySelector("[data-share-label]").textContent;
   button.addEventListener("click", () => share(button));
   button.hidden = false;
 }
