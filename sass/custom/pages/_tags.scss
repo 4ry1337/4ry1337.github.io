@@ -1,8 +1,9 @@
 @use "../../variables" as *;
 @use "../../utilities" as *;
 
+// No bottom margin: the footer sets the space under the last tag on every page.
 .tags {
-  @include margin(16, "y");
+  @include margin(16, "t");
   @include space(16, "y");
   @include padding(4, "x");
 

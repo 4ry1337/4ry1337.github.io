@@ -1,9 +1,25 @@
 @use "../../variables" as *;
 @use "../../utilities" as *;
 
+// The page frame for every page: main fills the screen above the footer, so a short
+// page fits one screen and the footer stays at the bottom. A page that wants the
+// whole screen grows one child of main. No page sets its own screen height.
 body {
   color: var(--foreground);
   background-color: var(--background);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+// The top padding keeps the fixed top corner links from covering the first line.
+// The footer clears the bottom corner links, so main has no bottom padding.
+// The safe area moves the links inward, so the padding grows by the same amount.
+main {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--corner-space) + env(safe-area-inset-top, 0px));
 }
 
 pre {
@@ -11,13 +27,6 @@ pre {
   /* Preserves formatting but allows wrapping */
   word-wrap: break-word;
   /* Forces long words to break */
-}
-
-// Keeps the fixed corner links from covering the first and last lines.
-// The safe area moves the links inward, so the padding grows by the same amount.
-main {
-  padding-top: calc(var(--corner-space) + env(safe-area-inset-top, 0px));
-  padding-bottom: calc(var(--corner-space) + env(safe-area-inset-bottom, 0px));
 }
 
 // The site stops at the md width, so that wide screens keep a short reading column.

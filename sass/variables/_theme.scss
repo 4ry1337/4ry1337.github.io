@@ -5,7 +5,9 @@
   --radius: 1rem;
   --spacing: 0.25rem;
   // Space the fixed corner links take at the top and the bottom of the screen.
+  // The space holds the inset and the link height, with a small gap.
   --corner-inset: calc(4 * var(--spacing));
+  --corner-height: calc(12 * var(--spacing));
   --corner-space: calc(18 * var(--spacing));
 
   --background: #ead8a4;

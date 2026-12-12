@@ -8,9 +8,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  // One box for all four links. The height stays below --corner-space minus --corner-inset.
+  // One box for all four links. The footer lines its text up with this height.
   width: calc(32 * var(--spacing));
-  height: calc(12 * var(--spacing));
+  height: var(--corner-height);
 
   @include border-full();
   outline: none;

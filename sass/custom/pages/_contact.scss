@@ -2,11 +2,9 @@
 @use "../../utilities" as *;
 
 .contact {
-  min-height: 100dvh;
-  box-sizing: border-box;
-  display: flex;
-
+  // The body fills main, so its content sits at the bottom of the screen.
   &_body {
+    flex-grow: 1;
     @include padding(4, "x");
 
     display: flex;
@@ -64,14 +62,6 @@
       height: calc(8 * var(--spacing));
       width: calc(8 * var(--spacing));
     }
-  }
-
-  &_meta {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    @include gap(1);
-    color: var(--muted-foreground);
   }
 }
 

@@ -1,8 +1,9 @@
 @use "../../variables" as *;
 @use "../../utilities" as *;
 
+// No bottom margin: the footer sets the space under the last note on every page.
 .notes {
-  @include margin(16, "y");
+  @include margin(16, "t");
   @include padding(4, "x");
   @include space(16, "y");
 

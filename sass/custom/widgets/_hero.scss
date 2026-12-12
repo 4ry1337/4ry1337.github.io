@@ -1,13 +1,11 @@
 @use "../../variables" as *;
 @use "../../utilities" as *;
 
+// The hero fills main, which fills the screen above the footer. The page frame
+// clears the corner links, so the hero only adds its own space.
 .hero {
-  // The corner links move inward by the safe area, so the padding grows by the same amount.
-  padding-top: calc(24 * var(--spacing) + env(safe-area-inset-top, 0px));
-  padding-bottom: calc(24 * var(--spacing) + env(safe-area-inset-bottom, 0px));
-
-  min-height: 100dvh;
-  box-sizing: border-box;
+  flex-grow: 1;
+  @include padding(6, "y");
   @include padding(2.5, "x");
 
   display: grid;

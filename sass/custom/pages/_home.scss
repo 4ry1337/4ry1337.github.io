@@ -1,7 +1,0 @@
-@use "../../variables" as *;
-@use "../../utilities" as *;
-
-// The home page is only the hero, and the hero padding clears the corner links.
-.home {
-  padding-block: 0;
-}

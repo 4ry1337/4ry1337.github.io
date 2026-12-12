@@ -1,0 +1,31 @@
+@use "../../variables" as *;
+@use "../../utilities" as *;
+
+// On a narrow screen the bottom corner links fill the bottom strip, so the footer
+// sits above them and keeps the strip clear.
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  @include gap(4);
+  @include padding(4, "x");
+  @include padding(3, "t");
+  padding-bottom: calc(var(--corner-space) + env(safe-area-inset-bottom, 0px));
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+
+  // small marks the copyright as side text. It keeps the size of the rest of the line.
+  small {
+    font-size: inherit;
+  }
+
+  // From sm the strip between the bottom corner links is wide enough for the footer.
+  // The footer fills the strip, so it adds no height to the page. The content box
+  // takes the corner link height, so the text is on the same line as the links.
+  @include sm {
+    height: calc(var(--corner-space) + env(safe-area-inset-bottom, 0px));
+    padding-top: calc(var(--corner-space) - var(--corner-inset) - var(--corner-height));
+    padding-bottom: calc(var(--corner-inset) + env(safe-area-inset-bottom, 0px));
+  }
+}
