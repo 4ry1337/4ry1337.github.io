@@ -2,41 +2,57 @@
 @use "../../utilities" as *;
 
 .note {
-  // From tablet width, the header fills the first screen and clears the
-  // corner links with its own padding, so main does not pad the top.
-  @include md {
-    padding-top: 0;
-  }
+  // The header clears the corner links with its own padding, so main does not pad the top.
+  padding-top: 0;
 
   &_header {
+    box-sizing: border-box;
+    padding-top: calc(var(--corner-space) + env(safe-area-inset-top, 0px));
+    @include padding(8, "b");
     @include padding(4, "x");
-    @include space(8, "y");
-    @include margin(16, "b");
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    @include gap(8);
 
     // The title, description and meta fill the first screen, centered vertically.
+    // The header stops one line short of the bottom corner links, so the start of
+    // the note shows on load and the page does not look complete.
     // svh, not dvh: the height stays the same when a toolbar shows or hides.
-    @include md {
-      min-height: 100svh;
-      box-sizing: border-box;
-      padding-top: calc(var(--corner-space) + env(safe-area-inset-top, 0px));
-      padding-bottom: var(--corner-space);
-      // The screen edge separates the header from the note, so no margin.
-      margin-bottom: 0;
+    // min-height, not height: a long title makes the header taller, never cut.
+    // Below 30rem of height, the corner links leave too little room for the header,
+    // so it flows with the page.
+    @media (min-height: 30rem) {
+      min-height: calc(100svh - var(--corner-space) - env(safe-area-inset-bottom, 0px) - 3rem);
+    }
 
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    // Short screens: a smaller title and lede and tighter gaps keep the header on one screen.
+    @media (max-height: 40rem) {
+      @include gap(4);
     }
   }
 
   &_title {
     color: var(--secondary);
     text-wrap: balance;
+
+    @media (max-height: 40rem) {
+      font-size: 2.25rem;
+    }
   }
 
+  // A lede: a paragraph, not a heading, so the heading outline stays h1 > h2.
+  // Its size sits between the body and the title, so the title stays the one bold element.
   &_description {
+    @include fluid-font-size(1.125rem, 1.5rem);
+    line-height: 1.4;
     text-wrap: balance;
     color: var(--muted-foreground);
+
+    @media (max-height: 40rem) {
+      font-size: 1.125rem;
+    }
   }
 
   &_meta {
