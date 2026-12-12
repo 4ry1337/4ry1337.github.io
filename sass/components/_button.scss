@@ -76,32 +76,70 @@
     scale: 1.05;
   }
 
+  // Variant colors follow the shadcn/ui button.
   &.primary {
     background-color: var(--primary);
     color: var(--primary-foreground);
     @include shadow-xs;
+
+    &:hover {
+      background-color: oklch(from var(--primary) l c h / 0.8);
+    }
   }
 
   &.secondary {
     background-color: var(--secondary);
     color: var(--secondary-foreground);
     @include shadow-xs;
+
+    &:hover {
+      background-color: color-mix(in oklch, var(--secondary), var(--foreground) 5%);
+    }
   }
 
   &.ghost {
     background-color: transparent;
-    color: var(--primary);
 
     &:hover {
-      background-color: var(--primary);
-      color: var(--primary-foreground);
+      background-color: var(--muted);
+      color: var(--foreground);
     }
   }
 
   &.outline {
     border: 1px solid var(--border);
-    background-color: transparent;
+    background-color: var(--background);
     @include shadow-xs;
+
+    &:hover {
+      background-color: var(--muted);
+      color: var(--foreground);
+    }
+  }
+
+  // shadcn calls this variant "destructive".
+  &.error {
+    background-color: oklch(from var(--error) l c h / 0.1);
+    color: var(--error);
+
+    &:hover {
+      background-color: oklch(from var(--error) l c h / 0.2);
+    }
+
+    &:focus-visible {
+      border-color: oklch(from var(--error) l c h / 0.4);
+      @include ring(3px, oklch(from var(--error) l c h / 0.2));
+    }
+  }
+
+  &.link {
+    color: var(--primary);
+    text-underline-offset: calc(var(--spacing) * 1);
+
+    &:hover {
+      scale: 1;
+      text-decoration: underline;
+    }
   }
 }
 
