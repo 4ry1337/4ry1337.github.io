@@ -1,4 +1,10 @@
-{% extends "layouts/base.html" %} {% block content %}
+{% extends "layouts/base.html" %}
+
+{% block scripts %}
+<script src="{{ get_url(path='js/share.js', cachebust=true) }}" defer></script>
+{% endblock scripts %}
+
+{% block content %}
 <main class="container">
   <div class="note">
     <header class="note_header">
@@ -19,12 +25,19 @@
     </header>
     <div class="note_layout">
       <div class="note_body">
+        <details class="card note_contents">
+          <summary class="card_content">Contents</summary>
+          <div class="card_content">
+            {% include "components/note-contents.html" %}
+            {% include "components/share-button.html" %}
+          </div>
+        </details>
         <article id="article_content" class="note_content">
           {{ page.content | safe }} 
         </article>
         <footer id="article_footer" class="note_footer">
           {% if page.extra.sources %}
-          <div class="note_sources">
+          <div id="sources" class="note_sources">
             <div class="label">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-share2-icon lucide-share-2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
               <span>Sources:</span>
@@ -41,30 +54,10 @@
       <aside class="note_sidebar">
         <div class="card">
           <div class="card_content">
-            <nav class="note_navigation">
-              <ul>
-                <li><a href="#">Top</a></li>
-                {% if page.toc %}
-                {% for h1 in page.toc %}
-                <li>
-                  <a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
-                  {% if h1.children %}
-                  <ul>
-                    {% for h2 in h1.children %}
-                    <li>
-                      <a href="{{ h2.permalink | safe }}">{{ h2.title }}</a>
-                    </li>
-                    {% endfor %}
-                  </ul>
-                  {% endif %}
-                </li>
-                {% endfor %}
-                {% endif %}
-                <li><a href="#article_footer">End</a></li>
-              </ul>
-            </nav>
+            {% include "components/note-contents.html" %}
           </div>
         </div>
+        {% include "components/share-button.html" %}
       </aside>
     </div>
   </div>

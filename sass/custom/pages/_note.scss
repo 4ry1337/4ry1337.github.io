@@ -43,7 +43,7 @@
     grid-template-columns: repeat(1, minmax(0, 1fr));
     @include gap(2.5);
 
-    @include lg {
+    @include xl {
       grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     }
   }
@@ -190,18 +190,55 @@
     }
   }
 
+  // The contents list for screens without room for the sidebar.
+  // It starts collapsed, so that the note text stays near the top.
+  &_contents {
+    // Block, not the flex of .card: not every browser supports flex on details.
+    display: block;
+    @include margin(4, "x");
+    @include padding(4, "y");
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      @include border-radius(0.5);
+      outline: none;
+
+      &:focus-visible {
+        @include ring(3px, oklch(from var(--ring) l c h / 0.8));
+      }
+    }
+
+    &[open] summary {
+      @include margin(4, "b");
+    }
+
+    .share {
+      @include margin(4, "t");
+    }
+
+    @include xl {
+      display: none;
+    }
+  }
+
   &_sidebar {
     display: none;
     position: sticky;
     top: var(--corner-space);
     height: min-content;
     max-height: calc(100vh - 2 * var(--corner-space));
+    // Border-box keeps the padding inside max-height, clear of the corner links.
+    box-sizing: border-box;
+    // A long list scrolls. The padding gives the hover scale, the focus ring
+    // and the card shadow room inside the scroll box, so they are not clipped.
     overflow: hidden auto;
 
     @include padding(4, "x");
+    @include padding(2, "y");
     @include space(4, "y");
 
-    @include lg {
+    @include xl {
       display: block;
     }
   }
