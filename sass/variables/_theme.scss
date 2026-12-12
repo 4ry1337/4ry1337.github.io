@@ -1,5 +1,6 @@
 @use "colors" as *;
 
+// Token names follow the shadcn/ui theme. Each fill has a -foreground for text on it.
 :root {
   --radius: 1rem;
   --spacing: 0.25rem;
@@ -8,18 +9,48 @@
   --corner-space: calc(18 * var(--spacing));
 
   --background: #ead8a4;
-  --foreground: #2c2c2c; //#f68537;
-  --surface: #ecedb0;
-  --surface-foreground: #4b4b4b;
+  --foreground: #2c2c2c;
+
+  --card: #ecedb0;
+  --card-foreground: #4b4b4b;
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+
   --primary: #2c2c2c;
-  --primary-foreground: #ecedb0; //#bfbfbf;
+  --primary-foreground: #ecedb0;
+
   --secondary: #ff7906;
-  --secondary-foreground: #ead8a4;
+  --secondary-foreground: #2c2c2c;
+
   --muted: #f2d991;
   --muted-foreground: #5f5f5f;
+
+  // Stubs: the site has no accent color yet.
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+
+  --error: #cc2827;
+
   --border: #c1ba99;
   --input: var(--border);
   --ring: #afa87c;
-  --error: #cc2827;
+
+  // Stubs until a page shows a chart.
+  --chart-1: var(--secondary);
+  --chart-2: var(--primary);
+  --chart-3: var(--muted-foreground);
+  --chart-4: var(--ring);
+  --chart-5: var(--border);
+
+  // Stubs until the notes page has a sidebar.
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--card-foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
   --shadow-color: var(--foreground);
 }

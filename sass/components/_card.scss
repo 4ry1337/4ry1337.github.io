@@ -2,8 +2,8 @@
 @use "../utilities" as *;
 
 .card {
-  background-color: var(--surface);
-  color: var(--surface-foreground);
+  background-color: var(--card);
+  color: var(--card-foreground);
   display: flex;
   flex-direction: column;
   @include gap(6);
