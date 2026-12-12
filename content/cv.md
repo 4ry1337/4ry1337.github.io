@@ -1,5 +1,6 @@
 +++
 title = "CV"
+description = "Two versions of my CV: software engineering in Rust, and GPU programming with CUDA."
 template = "pages/cv.html"
 
 # CI renders the PDFs into static/cv/ from the notes repo.

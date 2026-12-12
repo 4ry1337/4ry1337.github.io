@@ -1,7 +1,7 @@
 base_url = "https://4ry1337.github.io"
 
 title = "Rakhat Yskak"
-description = ""
+description = "Software engineer in Astana, Kazakhstan. I build backend services, systems software and real-time 3D graphics, mostly in Rust."
 default_language = "en"
 
 compile_sass = true
