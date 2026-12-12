@@ -6,9 +6,6 @@
   box-sizing: border-box;
   display: flex;
 
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
-
   &_body {
     @include padding(4, "x");
 
@@ -22,6 +19,7 @@
   &_title {
     @include fluid-size(17, 40);
     text-transform: uppercase;
+    color: var(--secondary);
   }
 
   &_list {
@@ -33,6 +31,7 @@
     @include gap(4);
   }
 
+  // Same look as the corner navigation links.
   &_item {
     display: inline-flex;
     flex-direction: row;
@@ -43,13 +42,22 @@
     @include padding(4, "x");
     @include padding(2, "y");
 
-    @include shadow-lg;
     @include border-full();
+    outline: none;
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    color: var(--foreground);
+    @include shadow-sm;
+
+    transition: background-color 0.15s ease, color 0.15s ease;
 
     &:hover {
       background-color: var(--primary);
       color: var(--primary-foreground);
-      scale: 1.05;
+    }
+
+    &:focus-visible {
+      @include ring(3px, oklch(from var(--ring) l c h / 0.8));
     }
 
     svg {
@@ -63,5 +71,12 @@
     flex-direction: column;
     align-items: center;
     @include gap(1);
+    color: var(--muted-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact_item {
+    transition: none;
   }
 }
