@@ -1,5 +1,5 @@
 +++
-title = "Understanding Binary Representation in Computers"
+title = "Binary Representation in Computers"
 date = 2024-08-14
 description = "A comprehensive explanation of how computers represent integers and real numbers using binary, two's complement, and IEEE 754 floating-point standards."
 [taxonomies]
