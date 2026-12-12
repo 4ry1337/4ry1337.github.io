@@ -1,15 +1,12 @@
 @use "../../variables" as *;
 @use "../../utilities" as *;
 
-// The look comes only from the outline button. This class only places and sizes the links.
-.navigation_link {
-  position: fixed;
-  z-index: 10;
-
-  // One box for all four links. The footer lines its text up with this height.
-  width: calc(32 * var(--spacing));
-  height: var(--corner-height);
-
+// Below sm: one bar at the bottom center, emojis only.
+// sm to lg: the same bar, text.
+// lg to xl: each link in its own corner, text.
+// From xl: the corners, emoji and text.
+// The look comes only from the outline button.
+.navigation {
   // The safe area keeps the links clear of a notch, a home indicator or the Android
   // gesture bar. On screens without these, every inset is 0.
   --inset-top: calc(var(--corner-inset) + env(safe-area-inset-top, 0px));
@@ -17,30 +14,113 @@
   --inset-bottom: calc(var(--corner-inset) + env(safe-area-inset-bottom, 0px));
   --inset-left: calc(var(--corner-inset) + env(safe-area-inset-left, 0px));
 
-  &.top-left {
-    top: var(--inset-top);
-    left: var(--inset-left);
-  }
+  position: fixed;
+  z-index: 10;
+  bottom: var(--inset-bottom);
+  left: 50%;
+  translate: -50% 0;
+  // A fixed box at left 50% may only take half the screen. max-content keeps the
+  // row whole, so the bar stays centered.
+  width: max-content;
 
-  &.top-right {
-    top: var(--inset-top);
-    right: var(--inset-right);
-  }
+  display: flex;
+  @include gap(2);
 
-  &.bottom-right {
-    bottom: var(--inset-bottom);
-    right: var(--inset-right);
-  }
-
-  &.bottom-left {
-    bottom: var(--inset-bottom);
-    left: var(--inset-left);
+  // The links take the corners, so the nav only groups them. A translated box
+  // would hold its fixed links, so the translate goes too.
+  @include lg {
+    position: static;
+    translate: none;
+    width: auto;
+    display: block;
   }
 }
 
+.navigation_link {
+  position: relative;
+  // Phones show only the emoji, so the link is a square.
+  width: var(--corner-height);
+  height: var(--corner-height);
+
+  // One box for all four links. The footer lines its text up with this height.
+  @include sm {
+    width: calc(32 * var(--spacing));
+  }
+
+  @include lg {
+    position: fixed;
+    z-index: 10;
+
+    &.top-left {
+      top: var(--inset-top);
+      left: var(--inset-left);
+    }
+
+    &.top-right {
+      top: var(--inset-top);
+      right: var(--inset-right);
+    }
+
+    &.bottom-right {
+      bottom: var(--inset-bottom);
+      right: var(--inset-right);
+    }
+
+    &.bottom-left {
+      bottom: var(--inset-bottom);
+      left: var(--inset-left);
+    }
+  }
+}
+
+// On phones only the emoji shows, so the label is a hint above the link. The clip
+// hides it on screen, and screen readers still read it as the link's name. It shows
+// on hover and on keyboard focus. Touch screens have no hover, so there the emoji
+// alone shows.
+.navigation_label {
+  position: absolute;
+  bottom: calc(100% + 2 * var(--spacing));
+  left: 50%;
+  translate: -50% 0;
+  clip-path: inset(50%);
+  pointer-events: none;
+
+  @include padding(2, "x");
+  @include padding(1, "y");
+  @include rounded-md;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.875rem;
+  white-space: nowrap;
+
+  .navigation_link:is(:hover, :focus-visible) > & {
+    clip-path: none;
+  }
+
+  // From sm the links have room for their text, so the label is plain text in the link.
+  @include sm {
+    position: static;
+    translate: none;
+    clip-path: none;
+    padding: 0;
+    background-color: transparent;
+    color: inherit;
+    font-size: inherit;
+  }
+}
+
+// From sm the text replaces the emoji. From xl the screen has room for both.
 .navigation_emoji {
   font-size: calc(6 * var(--spacing));
   line-height: 1;
+
+  @include sm {
+    display: none;
+  }
+
+  @include xl {
+    display: inline;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

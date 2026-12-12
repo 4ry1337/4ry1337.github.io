@@ -2,7 +2,7 @@
 @use "../../utilities" as *;
 
 .note {
-  // The header clears the corner links with its own padding, so main does not pad the top.
+  // The header clears the top of the frame with its own padding, so main does not pad the top.
   padding-top: 0;
 
   // With the sidebar, the md-wide container leaves the text about 42 characters per
@@ -16,7 +16,7 @@
     // The header keeps the md width of the other pages, so the meta row stays
     // close to the title on the wider note page.
     max-width: $breakpoint-md;
-    padding-top: calc(var(--corner-space) + env(safe-area-inset-top, 0px));
+    padding-top: var(--frame-top);
     @include padding(8, "b");
     @include padding(4, "x");
 
@@ -26,7 +26,7 @@
     @include gap(8);
 
     // The title, description and meta fill the first screen, centered vertically.
-    // The header stops one line short of the bottom corner links, so the start of
+    // The header stops one line short of the bottom links, so the start of
     // the note shows on load and the page does not look complete.
     // svh, not dvh: the height stays the same when a toolbar shows or hides.
     // min-height, not height: a long title makes the header taller, never cut.

@@ -1,16 +1,24 @@
 @use "../../variables" as *;
 @use "../../utilities" as *;
 
-// The page frame for every page: main fills the screen above the footer, so a short
-// page fits one screen and the footer stays at the bottom. A page that wants the
-// whole screen grows one child of main. No page sets its own screen height.
-// A link to a heading stops the heading below the top corner links, not under them,
-// and a focused item at the bottom stays above the bottom corner links (WCAG C43).
+// --frame-top is the space the fixed links take at the top of the screen. Below lg
+// the links sit in a bar at the bottom, so only the safe area is left at the top.
+// The scroll padding stops a linked heading below the links, not under them, and
+// keeps a focused item at the bottom above them (WCAG C43).
 html {
-  scroll-padding-top: calc(var(--corner-space) + env(safe-area-inset-top, 0px));
+  --frame-top: env(safe-area-inset-top, 0px);
+
+  @include lg {
+    --frame-top: calc(var(--corner-space) + env(safe-area-inset-top, 0px));
+  }
+
+  scroll-padding-top: var(--frame-top);
   scroll-padding-bottom: calc(var(--corner-space) + env(safe-area-inset-bottom, 0px));
 }
 
+// The page frame for every page: main fills the screen above the footer, so a short
+// page fits one screen and the footer stays at the bottom. A page that wants the
+// whole screen grows one child of main. No page sets its own screen height.
 body {
   color: var(--foreground);
   background-color: var(--background);
@@ -19,14 +27,13 @@ body {
   flex-direction: column;
 }
 
-// The top padding keeps the fixed top corner links from covering the first line.
-// The footer clears the bottom corner links, so main has no bottom padding.
-// The safe area moves the links inward, so the padding grows by the same amount.
+// The top padding keeps the fixed top links from covering the first line.
+// The footer clears the bottom links, so main has no bottom padding.
 main {
   flex-grow: 1;
   display: flex;
   flex-direction: column;
-  padding-top: calc(var(--corner-space) + env(safe-area-inset-top, 0px));
+  padding-top: var(--frame-top);
 }
 
 pre {
