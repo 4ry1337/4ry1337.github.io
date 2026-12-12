@@ -5,7 +5,7 @@ description = "Explore how the Luhn Algorithm validates payment card numbers by 
 [taxonomies]
 tags = ["Validation", "Checksum", "Luhn Algorithm", "Credit Cards"]
 +++
-# Introduction
+## Introduction
 
 Ever wondered what the numbers on the front of your bank card actually mean? They aren’t random!\
 These numbers, known as the Payment Account Number (PAN), play a crucial role in identifying your account and ensuring your transactions are secure.
@@ -19,11 +19,11 @@ First 6 to 8 digits: Issuer Identification Number (IIN) or Bank Identification N
 Remaining digits (except the last one): Your individual account number.\
 Last digit: A special check digit used to validate the card number – this is where the magic of the Luhn Algorithm comes in!
 
-# Why Validate PANs with the Luhn Algorithm?
+## Why Validate PANs with the Luhn Algorithm?
 
 When you enter personal information online, like an email or password, it’s validated to prevent errors. Similarly, the Luhn Algorithm is used to validate credit card numbers and other IDs (like IMEI numbers for phones) to ensure they’re input correctly.
 
-# How the Luhn Algorithm Works?
+## How the Luhn Algorithm Works?
 
 Let's use my KASPI card number, which is VISA card
 
@@ -69,7 +69,7 @@ The calculated value is 8.\
 The original check digit was also 8.\
 ✅ It’s a valid card number!
 
-# Why Does This Matter?
+## Why Does This Matter?
 
 Payment systems like Stripe, KASPI, and others use the Luhn Algorithm to quickly validate card numbers during transactions. This ensures that typos are caught before they cause problems – all without needing to contact your bank.\
 You can do it on your own card, and it will work 😁

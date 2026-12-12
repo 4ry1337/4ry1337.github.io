@@ -12,7 +12,7 @@ sources = [
    "https://ben-tanen.com/adaptive-huffman"
 ]
 +++
-# Introduction
+## Introduction
 
 When we transmit information, need to convert the data (text, music, video, etc.) into binary code. To do this, we assign a code to each piece of data so we can distinguish them, and decode them later.
 
@@ -32,7 +32,7 @@ Encoded output:
 
 With the obtained table, we could later translate the binary codes back to the text without loosing information on the process, but is this the best way to do this?
 
-# Huffman Coding
+## Huffman Coding
 
 Huffman coding improves this process, being a lossless data compression algorithm that assigns variable-length codes based on the frequencies of our input characters.
 

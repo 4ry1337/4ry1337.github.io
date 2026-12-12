@@ -7,13 +7,13 @@ tags = ["Binary", "Two's Complement", "Floating Point", "IEEE 754"]
 +++
 Computers store and process data using binary, a system of 0s and 1s. The smallest unit of data is a bit, which can be either 0 or 1. Bits are grouped into bytes (8 bits), which can represent a wider range of information. For instance, a 32-bit system processes data in chunks of 32 bits, allowing it to represent a wide range of values.
 
-# Representing Positive Numbers
+## Representing Positive Numbers
 
 Positive numbers in binary are straightforward. Each bit represents a power of 2, and the number is the sum of these powers where there’s a 1. For example, in an 8-bit system: `5 -> 00000101`
 
 In a 32-bit system, you can represent numbers from `0` to `2^32 - 1`.
 
-# Representing Negative Numbers
+## Representing Negative Numbers
 
 Easiest way to represent negative number is to change notation of left most
 digit, which is also called *most significant bit* (MSB), to make it represent
@@ -27,11 +27,11 @@ Most significant bit (MSB)
 
 If bit is 0 it is positive and 1 it is negative. This solution is great but it has many problems, which we will discuss later. A more practical method for representing negative numbers is *two's complement*.
 
-## Two's complement
+### Two's complement
 
 In this system, the MSB not only indicates the sign but also contributes to the number's value. This method simplifies arithmetic operations like addition and subtraction.
 
-### How Two's Complement Works
+#### How Two's Complement Works
 
 1. Inversion (Flip the bits): Change every `0` to `1` and every `1` to `0`.
    - For example, `6 = 0110 -> 1001`.
@@ -46,7 +46,7 @@ Example in Two’s Complement
 
 In a 32-bit system, this allows you to represent numbers from `-2^31` to `2^31 - 1`.
 
-### Why Two's Complement?
+#### Why Two's Complement?
 
 There is only one zero (`0000...0000`), unlike other methods that might have both `0` and `-0`.
 
@@ -58,7 +58,7 @@ Adding a number to its two's complement (i.e., its negative) results in zero (**
 6 + (-6) = 0110 + 1010 = 0000 (in a 4-bit system)
 ```
 
-# Representing Real Numbers (Floating-Point Numbers)
+## Representing Real Numbers (Floating-Point Numbers)
 
 Real numbers are more complex to represent because they include decimals. If
 you used engineering calculator you might saw that it represent numbers like this: `2 * e^(-3) = 0.002`\
@@ -75,7 +75,7 @@ In a 32-bit system, a floating-point number is divided into three parts:
 Sign Bit
 ```
 
-## Sign
+### Sign
 
 **Sign Bit (1 bit):** Indicates whether the number is positive (0) or negative (1).
 
@@ -83,7 +83,7 @@ Sign Bit
 
 The sign bit allows for a consistent representation of numbers across a wide range of magnitudes, including subnormal numbers, normalized numbers, and special cases like infinity and NaN (Not a Number). A sign bit, +0 and -0 can be represented distinctly, which is important in certain mathematical contexts. 
 
-## Exponent
+### Exponent
 
 **Exponent (8 bits):** Determines the scale of the number by indicating how many places to shift the decimal point.
 
@@ -93,7 +93,7 @@ The exponent is stored with a bias (usually 127) to allow for both positive and 
 
 *Why 127?* in 32-bit system it is 127, since we can represent 2^256 values in 8 bit space, if we add negative into account we can represent from -127 to 128. And by adding 127 we normalize it.
 
-## Mantissa
+### Mantissa
 
 **Mantissa (23 bits) or Precision:** Represents the significant digits of the number.
 
@@ -103,13 +103,13 @@ It’s normalized to typically start with a 1 (which is implied and not stored).
 
 *Why imply 1?* The implicit 1 in the mantissa (or significand) of a floating-point number is a clever optimization used to increase precision without requiring additional storage.
 
-### Special case (0)
+#### Special case (0)
 
 *If 1 is implicit how to represent 0?*  The implicit 1 in the mantissa only applies to non-zero. To represent zero in floating-point format, a special case is used, where both the exponent and the mantissa are set to specific values: 
 
 Sign bit: 0 for positive zero, 1 for negative zero. All bits of Exponent and Mantissa are set to 0.
 
-# Understanding
+## Understanding
 
 It is easier to understand it like this:
 ```

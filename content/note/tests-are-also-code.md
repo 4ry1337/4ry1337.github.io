@@ -6,7 +6,7 @@ description = "A reflection on how treating tests as first-class code can improv
 tags = ["Testing", "TDD", "Software Engineering", "Test Coverage", "Developer Experience"]
 +++
 
-# Introduction
+## Introduction
 
 Recently, I was writing some pet project by TDD (test driven development) and I noticed that I have  changed my way of thinking about tests. We all knew that tests are vital, they make our program safe and reliable, but do you write tests with full coverage? have you ever written with full coverage? why it is frustrating to write test? and why you might feel that tests are waste of time?
 
@@ -20,6 +20,6 @@ After a while, test coverage starts to go down: new code is less thoroughly test
 
 It’s because of friction - it got progressively more cumbersome to write new tests as the codebase evolved.
 
-# Tests are also code
+## Tests are also code
 
 Tests has to be modular, well-structured, sufficiently documented. They require maintenance. If we do not actively invest in the health of our test suite, it will rot over time. Coverage goes down and soon enough we will find critical paths in our application code that are never exercised by automated tests. You need to regularly step back to take a look at your test suite as a whole.

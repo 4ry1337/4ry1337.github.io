@@ -11,7 +11,7 @@ sources = [
 ]
 +++
 
-# Double Buffer Pattern in Game Programming
+## Double Buffer Pattern in Game Programming
 
 When we develop games, we need to create smooth, seamless visuals that update instantly. But computers work sequentially, processing one thing at a time. How do we bridge this gap?
 
@@ -19,7 +19,7 @@ Enter the double buffer pattern.
 
 **Double buffering** is a technique that creates the illusion of instantaneous updates in a sequential system.
 
-# How does it work?
+## How does it work?
 
 Imagine you're painting a mural, but people are constantly looking at your work. You don't want them to see your half-finished strokes, right? So you use two canvases:
 
@@ -34,7 +34,7 @@ Imagine you're painting a mural, but people are constantly looking at your work.
 
 ![double buffering](./double_buffering.jpg "double_buffering")
 
-## Swapping buffers
+### Swapping buffers
 
 There are different types of swapping depending on implementation:
 
@@ -46,7 +46,7 @@ Keep in Mind
 - The swap operation must be atomic and can take time
 - You need memory for two complete copies of the state
 
-# Why is this important?
+## Why is this important?
 
 ![tearing](./tearing.jpg "tearing")
 
@@ -82,7 +82,7 @@ private:
 };
 ```
 
-# Conclusion
+## Conclusion
 
 Almost every graphics API uses double buffering. Moreover, modern games even
 have triple-buffering, as name suggest they swap 3 buffers. However, there is

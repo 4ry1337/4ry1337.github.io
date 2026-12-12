@@ -11,7 +11,7 @@ sources = [
     "https://www.zero2prod.com/index.html"
 ]
 +++
-# What is a reliable software?
+## What is a reliable software?
 
 Reliable means a lot of things, for commerce it is SLA (Service Level Agreement) that companies are obligated to provide a certain level of reliability and compensate customers if this agreement is broken. If a user cannot access the system, it is – from the user's point of view – *unavailable*.
 
