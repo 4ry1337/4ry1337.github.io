@@ -32,24 +32,31 @@
     @include ring(3px, oklch(from var(--ring) l c h / 0.8));
   }
 
+  // The safe area keeps the links clear of a notch, a home indicator or the Android
+  // gesture bar. On screens without these, every inset is 0.
+  --inset-top: calc(var(--corner-inset) + env(safe-area-inset-top, 0px));
+  --inset-right: calc(var(--corner-inset) + env(safe-area-inset-right, 0px));
+  --inset-bottom: calc(var(--corner-inset) + env(safe-area-inset-bottom, 0px));
+  --inset-left: calc(var(--corner-inset) + env(safe-area-inset-left, 0px));
+
   &.top-left {
-    top: var(--corner-inset);
-    left: var(--corner-inset);
+    top: var(--inset-top);
+    left: var(--inset-left);
   }
 
   &.top-right {
-    top: var(--corner-inset);
-    right: var(--corner-inset);
+    top: var(--inset-top);
+    right: var(--inset-right);
   }
 
   &.bottom-right {
-    bottom: var(--corner-inset);
-    right: var(--corner-inset);
+    bottom: var(--inset-bottom);
+    right: var(--inset-right);
   }
 
   &.bottom-left {
-    bottom: var(--corner-inset);
-    left: var(--corner-inset);
+    bottom: var(--inset-bottom);
+    left: var(--inset-left);
   }
 }
 

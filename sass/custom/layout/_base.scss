@@ -14,8 +14,10 @@ pre {
 }
 
 // Keeps the fixed corner links from covering the first and last lines.
+// The safe area moves the links inward, so the padding grows by the same amount.
 main {
-  padding-block: var(--corner-space);
+  padding-top: calc(var(--corner-space) + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(var(--corner-space) + env(safe-area-inset-bottom, 0px));
 }
 
 // The site stops at the md width, so that wide screens keep a short reading column.

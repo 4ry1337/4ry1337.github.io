@@ -2,7 +2,9 @@
 @use "../../utilities" as *;
 
 .hero {
-  @include padding(24, "y");
+  // The corner links move inward by the safe area, so the padding grows by the same amount.
+  padding-top: calc(24 * var(--spacing) + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(24 * var(--spacing) + env(safe-area-inset-bottom, 0px));
 
   min-height: 100dvh;
   box-sizing: border-box;
