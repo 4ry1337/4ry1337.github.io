@@ -30,6 +30,14 @@
     &>h1 {
       color: var(--secondary);
     }
+
+    // The subtitle keeps the h2 look it had before it became a p.
+    &>p {
+      @include fluid-font-size(2.5rem, 3.25rem);
+      font-weight: 700;
+      line-height: 120%;
+      letter-spacing: -0.02rem;
+    }
   }
 
   &_bot {

@@ -15,8 +15,13 @@
     color: var(--secondary);
   }
 
+  // A p now, not an h5, because it is a link and not a section title. It keeps the h5 look.
   &_description {
     color: var(--muted-foreground);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 120%;
+    letter-spacing: -0.02rem;
   }
 
   &_list {
@@ -24,6 +29,11 @@
   }
 
   &_item {
+    // The card title is an h2, the next level under the page h1. It keeps the h3 size.
+    .card_title {
+      @include fluid-font-size(2rem, 2.5rem);
+    }
+
     &:hover {
       scale: 1.02;
     }

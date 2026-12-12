@@ -7,10 +7,11 @@
       <p>{{ section.extra.city }}</p>
       <p>{{ section.extra.country }}</p>
     </div>
-    <div class="hero_mid">
+    {#- The role is a subtitle, not a section, so it is a p in the hgroup and not a heading. -#}
+    <hgroup class="hero_mid">
       <h1>{{ config.author }}</h1>
-      <h2>{{ section.extra.role }}</h2>
-    </div>
+      <p>{{ section.extra.role }}</p>
+    </hgroup>
     <div class="hero_bot">{{ section.content | safe }}</div>
   </div>
 </main>
