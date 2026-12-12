@@ -5,8 +5,17 @@
   // The header clears the corner links with its own padding, so main does not pad the top.
   padding-top: 0;
 
+  // With the sidebar, the md-wide container leaves the text about 42 characters per
+  // line, below the 45 that readers need. A wider note page gives it about 66.
+  @include xl {
+    max-width: $breakpoint-lg;
+  }
+
   &_header {
     box-sizing: border-box;
+    // The header keeps the md width of the other pages, so the meta row stays
+    // close to the title on the wider note page.
+    max-width: $breakpoint-md;
     padding-top: calc(var(--corner-space) + env(safe-area-inset-top, 0px));
     @include padding(8, "b");
     @include padding(4, "x");
@@ -79,7 +88,7 @@
     @include gap(2.5);
 
     @include xl {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      grid-template-columns: minmax(0, 1fr) 18rem;
     }
   }
 
@@ -87,11 +96,20 @@
     @include space(8, "y");
   }
 
+  // Reading research: 16px to 20px text, 45 to 72 characters per line, and a line
+  // height near 1.5. The text size sits here, not on p, so lists, quotes and tables
+  // match the paragraphs. A unitless line height keeps the same ratio at every size.
   &_content {
     @include padding(4, "x");
+    max-width: 66ch;
+    @include fluid-font-size(1rem, 1.25rem);
+    line-height: 1.5;
 
-    h1 {
-      @include fluid-font-size(2rem, 2.5rem);
+    // The page title is the h1, so note headings start at h2. Each level is the body
+    // size times 1.2 per step on small screens and 1.25 per step on large screens
+    // (Utopia's fluid type scale).
+    h2 {
+      @include fluid-font-size(2.074rem, 3.052rem);
       font-weight: 800;
       text-wrap: balance;
 
@@ -100,28 +118,26 @@
       }
     }
 
-    h2 {
+    h3 {
       @include padding(2, "b");
-      @include fluid-font-size(1.5rem, 1.75rem);
+      @include fluid-font-size(1.728rem, 2.441rem);
       @include margin(8, "t");
     }
 
-    h3 {
-      @include fluid-font-size(1.25rem, 1.5rem);
+    h4 {
+      @include fluid-font-size(1.44rem, 1.953rem);
       font-weight: 600;
 
       @include margin(6, "t");
     }
 
-    h4 {
-      font-size: 1.25rem;
+    h5 {
+      @include fluid-font-size(1.2rem, 1.563rem);
       font-weight: 600;
       @include margin(6, "t");
     }
 
     p {
-      line-height: calc(7 * var(--spacing));
-
       &:not(:first-child) {
         @include margin(6, "t");
       }
