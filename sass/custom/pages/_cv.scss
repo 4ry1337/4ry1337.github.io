@@ -3,8 +3,10 @@
 
 .cv {
   // The body fills main, so its content sits in the vertical center of the screen.
+  // Same vertical padding as the hero. Below lg the frame has no top space.
   &_body {
     flex-grow: 1;
+    @include padding(6, "y");
     @include padding(4, "x");
 
     display: flex;
