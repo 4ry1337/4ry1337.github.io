@@ -6,55 +6,59 @@
 
 {% block content %}
 <main class="container note">
+    {#- From xl the header box goes away, so the heading and the info are grid
+        cells of the page next to each other. -#}
     <header class="note_header">
-      <h1 class="note_title">{{ page.title }}</h1>
-      {% if page.description %}
-      <p class="note_description">{{ page.description }}</p>
-      {% endif %}
-      <div class="note_meta">
-        <div>
-          <div class="label">Published</div>
-          <div class="value">{{ page.date | date(format="%d %b %Y")}}</div>
-        </div>
-        <div>
-          <div class="label">Read time</div>
-          <div class="value">{{ page.reading_time }} min</div>
-        </div>
-        <div>
-          {#- The invisible label takes the same height as the other labels,
-              so the Share button lines up with the values. -#}
-          <div class="label invisible">Actions</div>
-          {% include "components/share-button.html" %}
+      <div class="note_heading">
+        <h1 class="note_title">{{ page.title }}</h1>
+        {% if page.description %}
+        <p class="note_description">{{ page.description }}</p>
+        {% endif %}
+      </div>
+      <div class="note_info">
+        <div class="note_meta">
+          <div>
+            <div class="label">Published</div>
+            <div class="value">{{ page.date | date(format="%d %b %Y")}}</div>
+          </div>
+          <div>
+            <div class="label">Read time</div>
+            <div class="value">{{ page.reading_time }} min</div>
+          </div>
+          <div>
+            {#- The invisible label takes the same height as the other labels,
+                so the Share button lines up with the values. -#}
+            <div class="label invisible">Actions</div>
+            {% include "components/share-button.html" %}
+          </div>
         </div>
       </div>
     </header>
-    <div class="note_layout">
-      <div class="note_body">
-        <div class="note_contents">
-          {% include "components/note-contents.html" %}
-        </div>
-        <article id="article_content" class="note_content">
-          {{ page.content | safe }} 
-        </article>
-        <footer id="article_footer" class="note_footer">
-          {% if page.extra.sources %}
-          <div id="sources" class="note_sources">
-            <div class="label">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-share2-icon lucide-share-2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
-              <span>Sources:</span>
-            </div>
-            <ul>
-              {% for source in page.extra.sources %}
-              <li><a href="{{source | safe}}" target="_blank">{{source}}</a></li>
-              {% endfor %}
-            </ul>
-          </div>
-          {% endif %}
-        </footer>
-      </div>
-      <aside class="note_sidebar">
+    <div class="note_body">
+      <div class="note_contents">
         {% include "components/note-contents.html" %}
-      </aside>
+      </div>
+      <article id="article_content" class="note_content">
+        {{ page.content | safe }}
+      </article>
+      <footer id="article_footer" class="note_footer">
+        {% if page.extra.sources %}
+        <div id="sources" class="note_sources">
+          <div class="label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-share2-icon lucide-share-2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+            <span>Sources:</span>
+          </div>
+          <ul>
+            {% for source in page.extra.sources %}
+            <li><a href="{{source | safe}}" target="_blank">{{source}}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </footer>
     </div>
+    <aside class="note_sidebar">
+      {% include "components/note-contents.html" %}
+    </aside>
 </main>
 {% endblock content %}

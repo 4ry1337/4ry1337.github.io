@@ -1,44 +1,99 @@
 @use "../../variables" as *;
 @use "../../utilities" as *;
 
+// The note page is one reading column: the header, the contents card, the text and
+// the sources share its width and its left edge. From xl the page is a 2 x 2 grid:
+// the heading and the info (the meta) on the first row, the note and the sidebar on
+// the second.
+// The two columns are centered as one group.
+//
+// Reading research: 16px to 20px text, 45 to 72 characters per line, and a line
+// height near 1.5. The text size sits here, so 66ch is the measure of the text, and
+// lists, quotes and tables match the paragraphs. 1.25rem is only 1.25 times 1rem,
+// so the text still grows with browser zoom.
+
+// The title, description and meta fill the first screen, centered vertically.
+// The block stops one line short of the bottom links, so the start of the note
+// shows on load and the page does not look complete.
+// svh, not dvh: the height stays the same when a toolbar shows or hides.
+// min-height, not height: a long title makes the block taller, never cut.
+// Below 30rem of height, the links leave too little room, so the block flows with the page.
+// Each block sets the gap between its own items.
+@mixin first-screen {
+  padding-top: var(--frame-top);
+  @include padding(8, "b");
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  @media (min-height: 30rem) {
+    min-height: calc(100svh - var(--corner-space) - env(safe-area-inset-bottom, 0px) - 3rem);
+  }
+}
+
+// The gap between the title, the description and the meta. Short screens get a
+// smaller title and lede and a tighter gap, so the block stays on one screen.
+@mixin heading-gap {
+  @include gap(8, "y");
+
+  @media (max-height: 40rem) {
+    @include gap(4, "y");
+  }
+}
+
 .note {
   // The header clears the top of the frame with its own padding, so main does not pad the top.
   padding-top: 0;
+  @include padding(4, "x");
+  @include fluid-font-size(1rem, 1.25rem);
+
+  display: grid;
+  grid-template-columns: minmax(0, 66ch);
+  justify-content: center;
+  // main grows to the screen height. The rows keep their own height, and the space
+  // goes below them.
+  align-content: start;
+  @include gap(2.5, "x");
 
   // With the sidebar, the md-wide container leaves the text about 42 characters per
   // line, below the 45 that readers need. A wider note page gives it about 66.
   @include xl {
     max-width: $breakpoint-lg;
+    grid-template-columns: minmax(0, 66ch) 18rem;
+    grid-template-areas:
+      "heading info"
+      "body sidebar";
   }
 
+  // Below xl the header holds the heading and the info on the first screen.
+  // From xl its box goes away, so the heading and the info are page grid cells.
   &_header {
-    box-sizing: border-box;
-    // The header keeps the md width of the other pages, so the meta row stays
-    // close to the title on the wider note page.
-    max-width: $breakpoint-md;
-    padding-top: var(--frame-top);
-    @include padding(8, "b");
-    @include padding(4, "x");
+    @include first-screen;
+    @include heading-gap;
 
+    @include xl {
+      display: contents;
+    }
+  }
+
+  // The two first-row cells from xl. Both use the same first-screen rules, so
+  // their content is centered on the same line.
+  &_heading {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    @include gap(8);
+    @include heading-gap;
 
-    // The title, description and meta fill the first screen, centered vertically.
-    // The header stops one line short of the bottom links, so the start of
-    // the note shows on load and the page does not look complete.
-    // svh, not dvh: the height stays the same when a toolbar shows or hides.
-    // min-height, not height: a long title makes the header taller, never cut.
-    // Below 30rem of height, the corner links leave too little room for the header,
-    // so it flows with the page.
-    @media (min-height: 30rem) {
-      min-height: calc(100svh - var(--corner-space) - env(safe-area-inset-bottom, 0px) - 3rem);
+    @include xl {
+      grid-area: heading;
+      @include first-screen;
     }
+  }
 
-    // Short screens: a smaller title and lede and tighter gaps keep the header on one screen.
-    @media (max-height: 40rem) {
-      @include gap(4);
+  &_info {
+    @include xl {
+      grid-area: info;
+      @include first-screen;
     }
   }
 
@@ -64,6 +119,7 @@
     }
   }
 
+  // The meta look, shared with the note cards on the notes list.
   &_meta {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -81,28 +137,43 @@
     }
   }
 
-  &_layout {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-    @include gap(2.5);
+  // The meta of the note page. Phones stack it in one column. From xs the three
+  // items share one row. From xl it sits in the narrow info cell and stacks again.
+  &_info > &_meta {
+    grid-template-columns: minmax(0, 1fr);
+
+    @include xs {
+      grid-template-columns: repeat(3, 1fr);
+    }
 
     @include xl {
-      grid-template-columns: minmax(0, 1fr) 18rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    // The invisible label only lines the Share button up with the values in the
+    // row. In a column it would leave an empty line, so it goes.
+    .label.invisible {
+      display: none;
+
+      @include xs {
+        display: block;
+      }
+
+      @include xl {
+        display: none;
+      }
     }
   }
 
   &_body {
     @include space(8, "y");
+
+    @include xl {
+      grid-area: body;
+    }
   }
 
-  // Reading research: 16px to 20px text, 45 to 72 characters per line, and a line
-  // height near 1.5. The text size sits here, not on p, so lists, quotes and tables
-  // match the paragraphs. A unitless line height keeps the same ratio at every size.
   &_content {
-    @include padding(4, "x");
-    max-width: 66ch;
-    @include fluid-font-size(1rem, 1.25rem);
     line-height: 1.5;
 
     // The page title is the h1, so note headings start at h2. Each level is the body
@@ -243,8 +314,6 @@
 
   // The place above the note, for screens without room for the sidebar.
   &_contents {
-    @include padding(4, "x");
-
     @include xl {
       display: none;
     }
@@ -258,14 +327,21 @@
     max-height: calc(100vh - 2 * var(--corner-space));
     // Border-box keeps the padding inside max-height, clear of the corner links.
     box-sizing: border-box;
-    // A long list scrolls. The padding gives the card shadow room inside the
-    // scroll box, so it is not clipped.
+    // A long list scrolls.
     overflow: hidden auto;
+    // The sidebar has a fixed width, so its text keeps the body size and does not
+    // grow with the note text.
+    font-size: 1rem;
 
-    @include padding(4, "x");
+    // The padding gives the card shadow room inside the scroll box. The negative
+    // margin takes the side padding back, so the card edge is on the column edge,
+    // in line with the meta above it.
+    @include padding(1, "x");
+    margin-inline: calc(-1 * var(--spacing));
     @include padding(2, "y");
 
     @include xl {
+      grid-area: sidebar;
       display: block;
     }
   }
@@ -326,10 +402,6 @@
       line-height: 1.25;
       text-align: center;
     }
-  }
-
-  &_footer {
-    @include padding(4, "x");
   }
 
   &_sources {
