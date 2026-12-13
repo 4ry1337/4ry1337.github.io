@@ -1,8 +1,8 @@
 // The ink page change. A click on a corner link sends a wave of ink across the
-// screen from that link, and the new page follows close behind the ink, so the ink
-// shows as a band between the two pages. The old page saves the link center. The
-// new page draws both edges from random noise, so each edge is irregular, changes
-// while it spreads and is different on each click.
+// screen from that link, and the new page follows the ink at a fixed distance, so
+// the ink shows as a band between the two pages. The old page saves the link center.
+// The new page draws both edges by random midpoint displacement, so each edge has
+// calm and ragged parts, changes while it spreads and is different on each click.
 // Other page changes, such as a note card or the back button, get no animation.
 // It runs only where the browser has cross-document view transitions, and the CSS
 // turns them on only for readers who allow motion. Tests: tests/ink.test.mjs.
@@ -20,16 +20,23 @@ const REFERENCE_DURATION_MS = 550;
 // Material's standard curve for a shape that grows on screen: a slow start, so the
 // ink does not jump across the screen in the first frames.
 const EASING = [0.4, 0, 0.2, 1];
-// The part of the duration by which the new page starts after the ink.
-const LAG = 0.3;
+// The distance by which the new page follows the ink, as a part of the final radius.
+// A distance, not a delay: with a delay and the slow-start easing, the ink covered
+// the full screen before the new page showed. At 0.15 the ink alone covers at most
+// about a third of the screen in any frame (tests/ink.test.mjs).
+const GAP = 0.15;
 // The browser animates between the keyframes. path() interpolates only between
 // paths with the same commands, so each edge has the same number of points.
 const FRAME_COUNT = 24;
-const POINT_COUNT = 48;
-// How far the edge goes in and out, as a part of the radius.
-const ROUGHNESS = 0.35;
-// The waves around the edge: low ones give the blob shape, high ones the rough edge.
-const HARMONICS = [2, 3, 4, 5, 6, 7, 9, 11];
+// The edge starts with a few points and splits each segment at its midpoint for
+// each level, after Tyler Hobbs's watercolor method: 6 * 2^5 = 192 points.
+const BASE_POINT_COUNT = 6;
+const LEVEL_COUNT = 5;
+// For each click: how much of the bump size each level keeps. Low gives a soft
+// edge, high gives a ragged edge.
+const DETAIL_RANGE = [0.4, 0.75];
+// For each click: how far the edge goes in and out, as a part of the radius.
+const DEPTH_RANGE = [0.25, 0.5];
 // The curves between the points can dip a little inside them.
 const COVER_MARGIN = 1.04;
 
@@ -96,23 +103,27 @@ function animateInk(frames, viewport, duration) {
 }
 
 // The ink front and the new page edge for each keyframe, as Bezier segments in
-// screen pixels. frontTime is 1 from the frame where the ink covers the screen.
+// screen pixels. The ink shape changes from a start shape to an end shape while
+// it grows. The new page has the shape that the ink had GAP earlier. With an edge
+// of its own, a finger of the ink could meet a dip of the new page, and the ink
+// then covered most of the screen. frontScale is 1 from the frame where the ink
+// has its full size.
 function inkFrames(origin, viewport, random) {
-  const reach = reachOf(origin, viewport);
-  const front = randomEdge(random);
-  const inner = randomEdge(random);
-  const frontRadius = coverRadius(reach, front);
-  const innerRadius = coverRadius(reach, inner);
+  const edge = { start: randomEdge(random), end: randomEdge(random) };
+  // Each shape gets the radius at which it covers the screen, times its growth. With
+  // one radius for all shapes, a shape in the middle of the change could cover the
+  // screen at half the duration, and the rest of the duration showed no change.
+  const blobAt = (scale) => {
+    const offsets = edgeAt(edge, scale);
+    return blobCurves(origin, scale * coverRadius(origin, viewport, offsets), offsets);
+  };
 
   return Array.from({ length: FRAME_COUNT + 1 }, (_, i) => {
-    const progress = i / FRAME_COUNT;
-    const frontTime = Math.min(1, progress / (1 - LAG));
-    const innerTime = Math.max(0, (progress - LAG) / (1 - LAG));
-    return {
-      frontTime,
-      front: blobCurves(origin, frontRadius * ease(frontTime), front, frontTime),
-      inner: blobCurves(origin, innerRadius * ease(innerTime), inner, innerTime),
-    };
+    // One wave position moves both edges, so the new page stays GAP behind the ink.
+    const wave = ease(i / FRAME_COUNT) * (1 + GAP);
+    const frontScale = Math.min(1, wave);
+    const innerScale = Math.max(0, wave - GAP);
+    return { frontScale, front: blobAt(frontScale), inner: blobAt(innerScale) };
   });
 }
 
@@ -147,45 +158,97 @@ function ease(time) {
   return bezier((low + high) / 2, y1, y2);
 }
 
-// Each wave has a random size, start angle and drift. The drift turns the wave
-// while the ink spreads, so the shape changes and does not only grow.
+// The radial offset of each edge point, as a part of the radius. Each segment has
+// its own spread, and its two halves get a smaller, slightly random spread. So
+// one edge has calm parts and ragged parts. The detail and the depth are random
+// for each click. The edge only moves points along their angle, so it never
+// crosses itself.
 function randomEdge(random) {
-  return HARMONICS.map((harmonic) => ({
-    harmonic,
-    amplitude: (0.5 + random()) / harmonic,
-    phase: random() * 2 * Math.PI,
-    drift: (random() - 0.5) * 4,
-  }));
+  const detail = between(random, DETAIL_RANGE);
+  const depth = between(random, DEPTH_RANGE);
+  let offsets = Array.from({ length: BASE_POINT_COUNT }, () => gaussian(random));
+  let spreads = Array.from({ length: BASE_POINT_COUNT }, () => 0.3 + random() * 1.4);
+  for (let level = 0; level < LEVEL_COUNT; level++) {
+    const nextOffsets = [];
+    const nextSpreads = [];
+    offsets.forEach((offset, i) => {
+      const following = offsets[(i + 1) % offsets.length];
+      const spread = spreads[i] * detail;
+      nextOffsets.push(offset, (offset + following) / 2 + gaussian(random) * spread);
+      nextSpreads.push(spread * between(random, [0.6, 1.4]), spread * between(random, [0.6, 1.4]));
+    });
+    offsets = nextOffsets;
+    spreads = nextSpreads;
+  }
+  const mean = offsets.reduce((sum, offset) => sum + offset, 0) / offsets.length;
+  const largest = Math.max(...offsets.map((offset) => Math.abs(offset - mean)));
+  return offsets.map((offset) => ((offset - mean) / largest) * depth);
 }
 
-// The edge offset at an angle, from -1 to 1.
-function edgeOffset(edge, angle, time) {
-  let sum = 0;
-  let total = 0;
-  for (const { harmonic, amplitude, phase, drift } of edge) {
-    sum += amplitude * Math.sin(harmonic * angle + phase + drift * time);
-    total += amplitude;
-  }
-  return sum / total;
+// The edge between its start and end shapes. The cosine and sine weights keep the
+// bumps as large in the middle as at the ends: plain averaging of two random
+// edges makes the middle shapes smoother.
+function edgeAt(edge, time) {
+  const startWeight = Math.cos((time * Math.PI) / 2);
+  const endWeight = Math.sin((time * Math.PI) / 2);
+  return edge.start.map((start, i) => start * startWeight + edge.end[i] * endWeight);
 }
 
-// The final radius at which the deepest dip of the edge reaches the far corner.
-function coverRadius(reach, edge) {
-  let deepest = 1;
-  for (let i = 0; i < 360; i++) {
-    deepest = Math.min(deepest, edgeOffset(edge, (i / 360) * 2 * Math.PI, 1));
-  }
-  return (reach * COVER_MARGIN) / (1 + ROUGHNESS * deepest);
+// The smallest radius at which a shape covers the screen. A radius from the
+// deepest dip and the far corner was up to twice this size. Each edge segment must
+// get to the farthest screen boundary between its two points, which is at a point
+// or at a screen corner, even where the edge dips to the lower of the two bumps.
+function coverRadius(origin, viewport, offsets) {
+  const step = (2 * Math.PI) / offsets.length;
+  const corners = [
+    [0, 0],
+    [viewport.width, 0],
+    [viewport.width, viewport.height],
+    [0, viewport.height],
+  ].map(([x, y]) => {
+    const angle = Math.atan2(y - origin.y, x - origin.x);
+    return { angle: angle < 0 ? angle + 2 * Math.PI : angle, distance: Math.hypot(x - origin.x, y - origin.y) };
+  });
+  let radius = 0;
+  offsets.forEach((offset, i) => {
+    const following = offsets[(i + 1) % offsets.length];
+    const [from, to] = [i * step, (i + 1) * step];
+    const farthest = Math.max(
+      boundaryDistance(origin, viewport, from),
+      boundaryDistance(origin, viewport, to),
+      ...corners.filter(({ angle }) => angle >= from && angle <= to).map(({ distance }) => distance),
+    );
+    radius = Math.max(radius, farthest / (1 + Math.min(offset, following)));
+  });
+  return radius * COVER_MARGIN;
+}
+
+// The distance from a point on the screen to the screen boundary along an angle.
+function boundaryDistance(origin, viewport, angle) {
+  const dx = Math.cos(angle);
+  const dy = Math.sin(angle);
+  const toX = dx > 0 ? (viewport.width - origin.x) / dx : dx < 0 ? -origin.x / dx : Infinity;
+  const toY = dy > 0 ? (viewport.height - origin.y) / dy : dy < 0 ? -origin.y / dy : Infinity;
+  return Math.min(toX, toY);
+}
+
+function between(random, [low, high]) {
+  return low + random() * (high - low);
+}
+
+// A standard normal value from two uniform values (Box-Muller).
+function gaussian(random) {
+  return Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
 }
 
 // A closed Catmull-Rom curve through the edge points, as cubic Bezier segments.
-function blobCurves(origin, radius, edge, time) {
-  const points = Array.from({ length: POINT_COUNT }, (_, i) => {
-    const angle = (i / POINT_COUNT) * 2 * Math.PI;
-    const distance = radius * (1 + ROUGHNESS * edgeOffset(edge, angle, time));
+function blobCurves(origin, radius, offsets) {
+  const points = offsets.map((offset, i) => {
+    const angle = (i / offsets.length) * 2 * Math.PI;
+    const distance = radius * (1 + offset);
     return [origin.x + distance * Math.cos(angle), origin.y + distance * Math.sin(angle)];
   });
-  const at = (i) => points[(i + POINT_COUNT) % POINT_COUNT];
+  const at = (i) => points[(i + points.length) % points.length];
   return points.map((_, i) => {
     const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
     return [

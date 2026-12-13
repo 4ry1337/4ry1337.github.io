@@ -46,8 +46,8 @@ function seeded(seed) {
 function outline(curves) {
   const points = [];
   for (const [p0, c1, c2, p3] of curves) {
-    for (let step = 0; step < 16; step++) {
-      const t = step / 16;
+    for (let step = 0; step < 4; step++) {
+      const t = step / 4;
       const u = 1 - t;
       points.push([
         u * u * u * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * p3[0],
@@ -103,14 +103,94 @@ test("the new page covers the full screen at the end", () => {
   });
 });
 
+// Each frame has its own radius, so a frame could be smaller than the one before.
+test("the ink and the new page never shrink", () => {
+  eachCase(({ origin, frames, seed }) => {
+    const size = (curves) => curves.reduce((sum, [p]) => sum + Math.hypot(p[0] - origin.x, p[1] - origin.y), 0) / curves.length;
+    for (const key of ["front", "inner"]) {
+      for (let i = 1; i < frames.length; i++) {
+        assert.ok(size(frames[i][key]) >= size(frames[i - 1][key]) - 1e-9, `seed ${seed}: the ${key} edge shrinks at frame ${i}`);
+      }
+    }
+  });
+});
+
+// With a radius larger than necessary, the screen was covered at about 45% of the
+// duration, and the rest of the duration showed no change.
+test("the new page still grows at two-thirds of the duration", () => {
+  eachCase(({ viewport, origin, frames, seed }) => {
+    const polygon = outline(frames[(frames.length - 1) * (2 / 3)].inner);
+    const uncovered = screenEdge(viewport).some((point) => !inside(point, polygon));
+    assert.ok(uncovered, `${viewport.width}x${viewport.height} from ${origin.x},${origin.y}, seed ${seed}: the new page already covers the screen`);
+  });
+});
+
 test("the ink covers the full screen before the new page does", () => {
   eachCase(({ viewport, origin, frames, seed }) => {
     // From the frame where the ink is complete, the old page must not show again.
-    const complete = frames.findIndex((frame) => frame.frontTime === 1);
-    for (const frame of frames.slice(complete)) {
-      assertCovers(frame.front, viewport, `${viewport.width}x${viewport.height} from ${origin.x},${origin.y}, seed ${seed}`);
-    }
+    // The ink does not change after that frame, so one check is sufficient.
+    const complete = frames.findIndex((frame) => frame.frontScale === 1);
+    assert.ok(complete < frames.length - 1, `seed ${seed}: the ink is complete only in the last frame`);
+    assertCovers(frames[complete].front, viewport, `${viewport.width}x${viewport.height} from ${origin.x},${origin.y}, seed ${seed}`);
+    for (const frame of frames.slice(complete)) assert.deepEqual(frame.front, frames[complete].front);
   });
+});
+
+// Points on a grid over the screen, to measure how much of it a blob covers.
+function screenGrid({ width, height }) {
+  const points = [];
+  for (let x = 0; x <= 20; x++) for (let y = 0; y <= 12; y++) points.push([(x / 20) * width, (y / 12) * height]);
+  return points;
+}
+
+// The ink must stay a band between the two pages. A screen that shows only ink
+// hides where the page change goes. The 60% limit is our choice.
+test("the ink alone never covers more than 60% of the screen", () => {
+  for (const testCase of CASES.filter(({ seed }) => seed <= 15)) {
+    const { viewport, origin, frames, seed } = testCase;
+    const grid = screenGrid(viewport);
+    for (const [index, frame] of frames.entries()) {
+      const front = outline(frame.front);
+      const inner = outline(frame.inner);
+      const inkOnly = grid.filter((point) => inside(point, front) && !inside(point, inner)).length / grid.length;
+      assert.ok(inkOnly <= 0.6, `${viewport.width}x${viewport.height} from ${origin.x},${origin.y}, seed ${seed}, frame ${index}: ink alone covers ${(inkOnly * 100).toFixed(1)}%`);
+    }
+  }
+});
+
+// How ragged an edge part is: the mean size of the turn between neighbor offsets.
+function raggedness(offsets) {
+  let sum = 0;
+  for (let i = 0; i < offsets.length; i++) {
+    const previous = offsets.at(i - 1);
+    const next = offsets[(i + 1) % offsets.length];
+    sum += Math.abs(previous - 2 * offsets[i] + next);
+  }
+  return sum / offsets.length;
+}
+
+// Raggedness divided by depth, so that a deep edge does not count as ragged. The
+// 10th and 90th percentiles ignore single extreme clicks. With one fixed detail
+// for all clicks, the ratio was 1.85.
+test("some clicks give a soft edge and others a ragged edge", () => {
+  const values = Array.from({ length: 50 }, (_, i) => {
+    const offsets = ink.randomEdge(seeded(i + 1));
+    return raggedness(offsets) / Math.max(...offsets.map(Math.abs));
+  }).sort((a, b) => a - b);
+  const ratio = values[45] / values[5];
+  assert.ok(ratio > 3, `the 90th percentile edge is only ${ratio.toFixed(2)} times as ragged as the 10th`);
+});
+
+test("one edge has calm parts and ragged parts", () => {
+  const ratios = Array.from({ length: 50 }, (_, i) => {
+    const offsets = ink.randomEdge(seeded(i + 1));
+    const sixth = offsets.length / 6;
+    const parts = Array.from({ length: 6 }, (_, part) => raggedness(offsets.slice(part * sixth, (part + 1) * sixth)));
+    return Math.max(...parts) / Math.min(...parts);
+  });
+  ratios.sort((a, b) => a - b);
+  const median = ratios[ratios.length / 2];
+  assert.ok(median > 2, `in the median edge, the most ragged part is only ${median.toFixed(2)} times as ragged as the calmest`);
 });
 
 test("the new page is hidden in the first frame", () => {
