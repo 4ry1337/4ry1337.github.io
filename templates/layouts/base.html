@@ -46,6 +46,8 @@
     <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml" />
     <link rel="stylesheet" href="{{ get_url(path='fonts/IosevkaWeb/IosevkaWeb.css') }}" />
     <link rel="stylesheet" href="{{ get_url(path='index.css', cachebust=true) }}" />
+    {#- Not deferred: the new page must listen for pagereveal before its first frame. -#}
+    <script src="{{ get_url(path='js/ink.js', cachebust=true) }}"></script>
     {% block scripts %}{% endblock scripts %}
   </head>
   <body>

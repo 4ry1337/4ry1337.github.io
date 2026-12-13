@@ -1,0 +1,48 @@
+// The ink page change. static/js/ink.js starts it only for the corner links: it adds
+// the "ink" type and animates the clip path of both pages. The ink is the background
+// that shows between the old page and the new page.
+
+// Readers who ask for less motion get a plain page change.
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+// The corner links stay above the ink, so the ink comes out of the clicked link.
+.navigation_link {
+  &.top-left {
+    view-transition-name: navigation-top-left;
+  }
+
+  &.top-right {
+    view-transition-name: navigation-top-right;
+  }
+
+  &.bottom-right {
+    view-transition-name: navigation-bottom-right;
+  }
+
+  &.bottom-left {
+    view-transition-name: navigation-bottom-left;
+  }
+}
+
+html:active-view-transition-type(ink) {
+  &::view-transition-image-pair(root) {
+    background-color: var(--secondary);
+  }
+
+  // The default cross-fade adds the two pages with plus-lighter. Here each page
+  // covers the ink, so both use the normal blend and no fade.
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  // Hidden until the script starts its animation, which begins one frame later.
+  &::view-transition-new(root) {
+    clip-path: inset(50%);
+  }
+}
