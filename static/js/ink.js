@@ -23,7 +23,7 @@ const EASING = [0.4, 0, 0.2, 1];
 // The distance by which the new page follows the ink, as a part of the final radius.
 // A distance, not a delay: with a delay and the slow-start easing, the ink covered
 // the full screen before the new page showed. At 0.35 the ink alone covers at most
-// about two-thirds of the screen in any frame (tests/ink.test.mjs).
+// about 70% of the screen in any frame (tests/ink.test.mjs).
 const GAP = 0.35;
 // The browser animates between the keyframes. path() interpolates only between
 // paths with the same commands, so each edge has the same number of points.
@@ -38,8 +38,10 @@ const LEVEL_COUNT = 6;
 const DETAIL_RANGE = [0.4, 0.75];
 // For each click: how far the edge goes in and out, as a part of the radius.
 const DEPTH_RANGE = [0.25, 0.5];
-// The curves between the points can dip a little inside them.
-const COVER_MARGIN = 1.04;
+// The covering radius comes from this many points on each curve segment. Between
+// two samples, the curve can still be a little lower, so the radius gets a margin.
+const CURVE_SAMPLES = 8;
+const COVER_MARGIN = 1.02;
 
 // The corner link the reader clicked, until the page changes.
 let clicked = null;
@@ -56,7 +58,7 @@ document.addEventListener("click", (event) => {
 // The URL check stops an old click from starting the ink on a later page change.
 window.addEventListener("pageswap", (event) => {
   if (!event.viewTransition) return;
-  if (clicked && event.activation?.entry.url === clicked.href) {
+  if (clicked && event.activation && samePage(event.activation.entry.url, clicked.href)) {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ x: clicked.x, y: clicked.y }));
   } else {
     event.viewTransition.skipTransition();
@@ -86,6 +88,17 @@ window.addEventListener("pagereveal", (event) => {
     () => {},
   );
 });
+
+// The same page, with or without a slash at the end of the path. GitHub Pages
+// redirects /note to /note/, so the URL where a page change ends can differ from
+// the link. A strict comparison then skipped the ink for each such link.
+function samePage(first, second) {
+  const key = (address) => {
+    const url = new URL(address);
+    return url.origin + url.pathname.replace(/\/+$/, "") + url.search;
+  };
+  return key(first) === key(second);
+}
 
 function animateInk(frames, viewport, duration) {
   // The easing is in the frames, so the timing between them is linear.
@@ -195,33 +208,51 @@ function edgeAt(edge, time) {
   return edge.start.map((start, i) => start * startWeight + edge.end[i] * endWeight);
 }
 
-// The smallest radius at which a shape covers the screen. A radius from the
-// deepest dip and the far corner was up to twice this size. Each edge segment must
-// get to the farthest screen boundary between its two points, which is at a point
-// or at a screen corner, even where the edge dips to the lower of the two bumps.
+// The smallest radius at which a shape covers the screen, from points sampled on
+// the curve itself. A bound from the edge points alone was too large: it assumed
+// that the curve dips to the lower point of each segment, so the screen was
+// covered before the end. The shape grows from the link, so each curve point
+// moves along its own angle, and its distance grows in proportion to the radius.
 function coverRadius(origin, viewport, offsets) {
-  const step = (2 * Math.PI) / offsets.length;
+  const samples = blobCurves({ x: 0, y: 0 }, 1, offsets).flatMap((curve) =>
+    Array.from({ length: CURVE_SAMPLES }, (_, step) => {
+      const [x, y] = bezierPoint(curve, step / CURVE_SAMPLES);
+      return { angle: normalAngle(Math.atan2(y, x)), distance: Math.hypot(x, y) };
+    }),
+  );
   const corners = [
     [0, 0],
     [viewport.width, 0],
     [viewport.width, viewport.height],
     [0, viewport.height],
-  ].map(([x, y]) => {
-    const angle = Math.atan2(y - origin.y, x - origin.x);
-    return { angle: angle < 0 ? angle + 2 * Math.PI : angle, distance: Math.hypot(x - origin.x, y - origin.y) };
-  });
+  ].map(([x, y]) => ({
+    angle: normalAngle(Math.atan2(y - origin.y, x - origin.x)),
+    distance: Math.hypot(x - origin.x, y - origin.y),
+  }));
+
   let radius = 0;
-  offsets.forEach((offset, i) => {
-    const following = offsets[(i + 1) % offsets.length];
-    const [from, to] = [i * step, (i + 1) * step];
-    const farthest = Math.max(
-      boundaryDistance(origin, viewport, from),
-      boundaryDistance(origin, viewport, to),
-      ...corners.filter(({ angle }) => angle >= from && angle <= to).map(({ distance }) => distance),
-    );
-    radius = Math.max(radius, farthest / (1 + Math.min(offset, following)));
+  samples.forEach((sample, i) => {
+    radius = Math.max(radius, boundaryDistance(origin, viewport, sample.angle) / sample.distance);
+    // A screen corner between two samples is the farthest boundary there.
+    const next = samples[(i + 1) % samples.length];
+    const span = normalAngle(next.angle - sample.angle);
+    for (const corner of corners) {
+      if (normalAngle(corner.angle - sample.angle) <= span) {
+        radius = Math.max(radius, corner.distance / Math.min(sample.distance, next.distance));
+      }
+    }
   });
   return radius * COVER_MARGIN;
+}
+
+function normalAngle(angle) {
+  const full = 2 * Math.PI;
+  return ((angle % full) + full) % full;
+}
+
+function bezierPoint([p0, c1, c2, p3], t) {
+  const u = 1 - t;
+  return [0, 1].map((k) => u * u * u * p0[k] + 3 * u * u * t * c1[k] + 3 * u * t * t * c2[k] + t * t * t * p3[k]);
 }
 
 // The distance from a point on the screen to the screen boundary along an angle.
