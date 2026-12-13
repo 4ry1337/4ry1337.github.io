@@ -22,16 +22,17 @@ const REFERENCE_DURATION_MS = 550;
 const EASING = [0.4, 0, 0.2, 1];
 // The distance by which the new page follows the ink, as a part of the final radius.
 // A distance, not a delay: with a delay and the slow-start easing, the ink covered
-// the full screen before the new page showed. At 0.15 the ink alone covers at most
-// about a third of the screen in any frame (tests/ink.test.mjs).
-const GAP = 0.15;
+// the full screen before the new page showed. At 0.35 the ink alone covers at most
+// about two-thirds of the screen in any frame (tests/ink.test.mjs).
+const GAP = 0.35;
 // The browser animates between the keyframes. path() interpolates only between
 // paths with the same commands, so each edge has the same number of points.
 const FRAME_COUNT = 24;
 // The edge starts with a few points and splits each segment at its midpoint for
-// each level, after Tyler Hobbs's watercolor method: 6 * 2^5 = 192 points.
-const BASE_POINT_COUNT = 6;
-const LEVEL_COUNT = 5;
+// each level, after Tyler Hobbs's watercolor method: 2 * 2^6 = 128 points. Few
+// base points and few points in all give long waves along the edge.
+const BASE_POINT_COUNT = 2;
+const LEVEL_COUNT = 6;
 // For each click: how much of the bump size each level keeps. Low gives a soft
 // edge, high gives a ragged edge.
 const DETAIL_RANGE = [0.4, 0.75];

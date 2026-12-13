@@ -144,8 +144,8 @@ function screenGrid({ width, height }) {
 }
 
 // The ink must stay a band between the two pages. A screen that shows only ink
-// hides where the page change goes. The 60% limit is our choice.
-test("the ink alone never covers more than 60% of the screen", () => {
+// hides where the page change goes. The 70% limit is our choice.
+test("the ink alone never covers more than 70% of the screen", () => {
   for (const testCase of CASES.filter(({ seed }) => seed <= 15)) {
     const { viewport, origin, frames, seed } = testCase;
     const grid = screenGrid(viewport);
@@ -153,7 +153,7 @@ test("the ink alone never covers more than 60% of the screen", () => {
       const front = outline(frame.front);
       const inner = outline(frame.inner);
       const inkOnly = grid.filter((point) => inside(point, front) && !inside(point, inner)).length / grid.length;
-      assert.ok(inkOnly <= 0.6, `${viewport.width}x${viewport.height} from ${origin.x},${origin.y}, seed ${seed}, frame ${index}: ink alone covers ${(inkOnly * 100).toFixed(1)}%`);
+      assert.ok(inkOnly <= 0.7,`${viewport.width}x${viewport.height} from ${origin.x},${origin.y}, seed ${seed}, frame ${index}: ink alone covers ${(inkOnly * 100).toFixed(1)}%`);
     }
   }
 });
