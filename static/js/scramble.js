@@ -1,25 +1,25 @@
 // The name on the home page appears from random characters, after Justin Windle's
 // text scramble: each letter shows random characters until its own end time, and
 // then its real value. The letters end mostly from left to right, in reading order.
-// It plays only on the first visit to Home in a browser session, and not after the
-// ink page change, which is already the motion for that page change. With reduced
-// motion, the name shows at once.
+// It plays on each visit to Home, but not after the ink page change, which is
+// already the motion for that page change. With reduced motion, the name shows at
+// once.
 // The heading keeps the real name for screen readers. A copy that screen readers
 // ignore shows the random characters on top of it, as one string: text split into
 // one element for each letter fails in most screen readers. Iosevka is monospace,
 // so the copy has the width of the name at each moment. Tests: tests/scramble.test.mjs.
 
-const SEEN_KEY = "scramble-seen";
 const INK_TYPE = "ink";
 // The random characters change about 30 times a second, as in the libraries. On each
 // frame of a 120 Hz screen they would only flicker.
 const CHANGE_INTERVAL_MS = 33;
 // The first letter ends after FIRST_END_MS, the last near FIRST_END_MS + SPREAD_MS,
-// and each letter ends up to JITTER_MS later, so all end within 900 ms. GSAP's
-// example takes 50 ms for each letter, Windle's up to 1.3 s.
-const FIRST_END_MS = 250;
-const SPREAD_MS = 450;
-const JITTER_MS = 200;
+// and each letter ends up to JITTER_MS later, so all end within 500 ms. It plays on
+// each visit, and NN/g advises that a frequent animation is short: most take 100
+// to 500 ms.
+const FIRST_END_MS = 150;
+const SPREAD_MS = 250;
+const JITTER_MS = 100;
 // The name is in capitals, so the random characters are capitals, digits and
 // symbols that Iosevka has.
 const CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=<>/\\";
@@ -27,10 +27,6 @@ const CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=<>/\\";
 window.addEventListener("pagereveal", (event) => {
   const heading = document.querySelector("[data-scramble]");
   if (!heading) return;
-  // Each visit to Home in the session counts, also one that does not play.
-  const seen = sessionStorage.getItem(SEEN_KEY);
-  sessionStorage.setItem(SEEN_KEY, "1");
-  if (seen) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   // static/js/ink.js adds its type in its own pagereveal listener, which runs first.
   if (event.viewTransition?.types.has(INK_TYPE)) return;

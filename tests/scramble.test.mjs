@@ -15,7 +15,7 @@ const NAME = "Rakhat Yskak";
 const SEEDS = 200;
 // The requirements. The script's own constants are not visible here, because the
 // VM context only exposes function declarations.
-const MAX_DURATION_MS = 900;
+const MAX_DURATION_MS = 500;
 const CHANGE_INTERVAL_MS = 33;
 
 function seeded(seed) {
