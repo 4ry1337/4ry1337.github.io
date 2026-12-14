@@ -1,4 +1,10 @@
-$font-family: "Iosevka Web", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
-  "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+// Iosevka is monospace, so its fallbacks are monospace too: until Iosevka loads, the
+// page renders with them, and a sans-serif fallback has wider capital letters.
+// ui-monospace works only in Safari. Android maps monospace to Droid Sans Mono.
+$font-family: "Iosevka Web", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+  monospace, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+// Iosevka letters are 0.5em wide. font-size-adjust scales each fallback font to
+// this width, so the layout does not change when Iosevka arrives.
+$font-letter-width: 0.5;
 $mono-font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
   "Courier New", monospace;

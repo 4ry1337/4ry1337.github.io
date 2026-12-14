@@ -2,17 +2,24 @@
 @use "../utilities" as *;
 
 /* font family */
+// The fallback fonts get Iosevka's letter width. Before, the home page rendered first
+// with a wider fallback font, the name was wider than a phone screen, the mobile
+// browser widened the viewport, and Chrome aborted the page transition to Home.
+// The number and not from-font: before Iosevka loads, from-font reads the fallback.
 html,
 :host {
   font-family: $font-family;
+  font-size-adjust: ch-width $font-letter-width;
   font-size: calc(var(--spacing) * 4);
 }
 
+// Code keeps its own font at its own size.
 code,
 kbd,
 samp,
 pre {
   font-family: $mono-font-family;
+  font-size-adjust: none;
 }
 
 body {
