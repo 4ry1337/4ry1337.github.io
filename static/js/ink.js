@@ -1,8 +1,10 @@
 // The ink page change. A click on a corner link sends a wave of ink across the
 // screen from that link, and the new page follows the ink at a fixed distance, so
-// the ink shows as a band between the two pages. The old page saves the link center.
-// The new page draws both edges by random midpoint displacement, so each edge has
-// calm and ragged parts, changes while it spreads and is different on each click.
+// the ink shows as a band between the two pages. The old page saves which link was
+// clicked. The new page takes the position of that link and the size of the area
+// to cover from the view-transition layer, and draws both edges by random midpoint
+// displacement, so each edge has calm and ragged parts, changes while it spreads and
+// is different on each click.
 // Other page changes, such as a note card or the back button, get no animation.
 // It runs only where the browser has cross-document view transitions, and the CSS
 // turns them on only for readers who allow motion. Tests: tests/ink.test.mjs.
@@ -51,15 +53,15 @@ document.addEventListener("click", (event) => {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest(".navigation_link");
   if (!link) return;
-  const box = link.getBoundingClientRect();
-  clicked = { href: link.href, x: box.left + box.width / 2, y: box.top + box.height / 2 };
+  // The link's view-transition name finds its group on the new page.
+  clicked = { href: link.href, name: getComputedStyle(link).viewTransitionName };
 });
 
 // The URL check stops an old click from starting the ink on a later page change.
 window.addEventListener("pageswap", (event) => {
   if (!event.viewTransition) return;
   if (clicked && event.activation && samePage(event.activation.entry.url, clicked.href)) {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ x: clicked.x, y: clicked.y }));
+    sessionStorage.setItem(STORAGE_KEY, clicked.name);
   } else {
     event.viewTransition.skipTransition();
   }
@@ -67,27 +69,54 @@ window.addEventListener("pageswap", (event) => {
 });
 
 window.addEventListener("pagereveal", (event) => {
-  const saved = sessionStorage.getItem(STORAGE_KEY);
+  const linkName = sessionStorage.getItem(STORAGE_KEY);
   sessionStorage.removeItem(STORAGE_KEY);
   if (!event.viewTransition) return;
-  if (!saved) {
+  if (!linkName) {
     event.viewTransition.skipTransition();
     return;
   }
 
-  const origin = JSON.parse(saved);
-  const viewport = { width: innerWidth, height: innerHeight };
-  const frames = inkFrames(origin, viewport, Math.random);
-  const duration = inkDuration(reachOf(origin, viewport));
+  const transition = event.viewTransition;
   // The type lets the CSS hide the new page until the ink animation starts.
-  event.viewTransition.types.add(TRANSITION_TYPE);
-  event.viewTransition.ready.then(
-    () => animateInk(frames, viewport, duration),
+  transition.types.add(TRANSITION_TYPE);
+  transition.ready.then(
+    () => {
+      const layer = layerGeometry(linkName);
+      // Without the link's group, the ink has no start point. A plain page change
+      // is then better than ink from a wrong place.
+      if (!layer) {
+        transition.skipTransition();
+        return;
+      }
+      const frames = inkFrames(layer.origin, layer.size, Math.random);
+      animateInk(frames, layer.size, inkDuration(reachOf(layer.origin, layer.size)));
+    },
     // The browser skipped the transition, for example after a slow load. The new
     // page then shows at once, which is correct.
     () => {},
   );
 });
+
+// The center of the clicked link and the size of the area to cover, both in the
+// coordinates of the view-transition layer. The layer is the snapshot containing
+// block: on mobile Chrome it includes the address bar, so it starts above the area
+// that getBoundingClientRect measures from. Positions from the page were off by the
+// address bar height there, and the layer strip behind the address bar was not
+// covered. The browser sets each group's transform, width and height to its
+// element's box in layer coordinates, so the group gives the link's position.
+function layerGeometry(linkName) {
+  const root = document.documentElement;
+  const layer = getComputedStyle(root, "::view-transition");
+  const group = getComputedStyle(root, `::view-transition-group(${CSS.escape(linkName)})`);
+  const size = { width: parseFloat(layer.width), height: parseFloat(layer.height) };
+  const linkWidth = parseFloat(group.width);
+  const linkHeight = parseFloat(group.height);
+  if (![size.width, size.height, linkWidth, linkHeight].every((value) => value > 0)) return null;
+  const transform = group.transform === "none" ? new DOMMatrix() : new DOMMatrix(group.transform);
+  const center = transform.transformPoint({ x: linkWidth / 2, y: linkHeight / 2 });
+  return { origin: { x: center.x, y: center.y }, size };
+}
 
 // The same page, with or without a slash at the end of the path. GitHub Pages
 // redirects /note to /note/, so the URL where a page change ends can differ from

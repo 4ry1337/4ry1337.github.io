@@ -93,8 +93,16 @@
   font-size: 0.875rem;
   white-space: nowrap;
 
-  .navigation_link:is(:hover, :focus-visible) > & {
+  .navigation_link:focus-visible > & {
     clip-path: none;
+  }
+
+  // On touch screens a tap left the label showing, also in the picture that the
+  // ink page change captures.
+  @media (hover: hover) {
+    .navigation_link:hover > & {
+      clip-path: none;
+    }
   }
 
   // From sm the links have room for their text, so the label is plain text in the link.

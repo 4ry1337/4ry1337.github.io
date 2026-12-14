@@ -10,7 +10,10 @@
 }
 
 // The corner links stay above the ink, so the ink comes out of the clicked link.
+// static/js/ink.js also reads the clicked link's group to find where the ink starts.
 .navigation_link {
+  view-transition-class: navigation-link;
+
   &.top-left {
     view-transition-name: navigation-top-left;
   }
@@ -44,5 +47,17 @@ html:active-view-transition-type(ink) {
   // Hidden until the script starts its animation, which begins one frame later.
   &::view-transition-new(root) {
     clip-path: inset(50%);
+  }
+
+  // The corner links do not move, so they get no animation and show their new
+  // state at once. With the default fade, the old picture of a tapped link, with
+  // its hover label, faded out on top of the new page.
+  &::view-transition-group(*.navigation-link),
+  &::view-transition-new(*.navigation-link) {
+    animation: none;
+  }
+
+  &::view-transition-old(*.navigation-link) {
+    display: none;
   }
 }

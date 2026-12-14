@@ -72,8 +72,13 @@
     @include padding(0);
   }
 
-  &:hover {
-    scale: 1.05;
+  // Hover styles only where the main input can hover. On a touch screen, a tap
+  // leaves the button in the hover state, also in the picture that a page change
+  // captures. Keyboard focus keeps its own styles on all devices.
+  @media (hover: hover) {
+    &:hover {
+      scale: 1.05;
+    }
   }
 
   // Variant colors follow the shadcn/ui button.
@@ -82,8 +87,10 @@
     color: var(--primary-foreground);
     @include shadow-xs;
 
-    &:hover {
-      background-color: oklch(from var(--primary) l c h / 0.8);
+    @media (hover: hover) {
+      &:hover {
+        background-color: oklch(from var(--primary) l c h / 0.8);
+      }
     }
   }
 
@@ -92,17 +99,21 @@
     color: var(--secondary-foreground);
     @include shadow-xs;
 
-    &:hover {
-      background-color: color-mix(in oklch, var(--secondary), var(--foreground) 5%);
+    @media (hover: hover) {
+      &:hover {
+        background-color: color-mix(in oklch, var(--secondary), var(--foreground) 5%);
+      }
     }
   }
 
   &.ghost {
     background-color: transparent;
 
-    &:hover {
-      background-color: var(--muted);
-      color: var(--foreground);
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--muted);
+        color: var(--foreground);
+      }
     }
   }
 
@@ -113,10 +124,12 @@
 
     // The muted fill is close to the page color, so the edge turns orange as on the
     // CV cards, and the hover shows.
-    &:hover {
-      border-color: var(--secondary);
-      background-color: var(--muted);
-      color: var(--foreground);
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--secondary);
+        background-color: var(--muted);
+        color: var(--foreground);
+      }
     }
   }
 
@@ -125,8 +138,10 @@
     background-color: oklch(from var(--error) l c h / 0.1);
     color: var(--error);
 
-    &:hover {
-      background-color: oklch(from var(--error) l c h / 0.2);
+    @media (hover: hover) {
+      &:hover {
+        background-color: oklch(from var(--error) l c h / 0.2);
+      }
     }
 
     &:focus-visible {
@@ -139,9 +154,11 @@
     color: var(--primary);
     text-underline-offset: calc(var(--spacing) * 1);
 
-    &:hover {
-      scale: 1;
-      text-decoration: underline;
+    @media (hover: hover) {
+      &:hover {
+        scale: 1;
+        text-decoration: underline;
+      }
     }
   }
 }
