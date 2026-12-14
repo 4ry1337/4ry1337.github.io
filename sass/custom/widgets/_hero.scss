@@ -33,9 +33,17 @@
     // Iosevka is monospace and each glyph is 0.5em wide, so the name is
     // --name-length / 2 em wide. The 10rem cap is the Contact title maximum.
     &>h1 {
+      position: relative;
       font-size: min(10rem, 200cqi / var(--name-length));
       text-transform: uppercase;
       color: var(--secondary);
+
+      // static/js/scramble.js: the real name stays in place for screen readers and
+      // for the layout, but transparent, while the copy on top shows the random
+      // characters. The copy has the same font and alignment, so it lines up.
+      &.is-scrambling {
+        color: transparent;
+      }
     }
 
     // The subtitle keeps the h2 look it had before it became a p.
@@ -51,5 +59,15 @@
     grid-area: bot;
     max-width: 48ch;
     @include space(2, "y");
+  }
+
+  // The copy of the name with the random characters, on top of the real name. A
+  // selection or a click goes to the real name.
+  &_scramble {
+    position: absolute;
+    inset: 0;
+    color: var(--secondary);
+    user-select: none;
+    pointer-events: none;
   }
 }

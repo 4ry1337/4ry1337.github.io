@@ -1,15 +1,22 @@
 {% extends "layouts/base.html" %}
 
+{% block scripts %}
+{#- Not deferred: it must listen for pagereveal, which comes before the first frame,
+    so the real name never shows before the random characters. -#}
+<script src="{{ get_url(path='js/scramble.js', cachebust=true) }}"></script>
+{% endblock scripts %}
+
 {% block content %}
 <main class="container">
-  <div class="hero">
+  {#- The name length sets the name size. -#}
+  <div class="hero" style="--name-length: {{ config.author | length }}">
     <div class="hero_top">
       <p>{{ section.extra.city }}</p>
       <p>{{ section.extra.country }}</p>
     </div>
     {#- The role is a subtitle, not a section, so it is a p in the hgroup and not a heading. -#}
     <hgroup class="hero_mid">
-      <h1 style="--name-length: {{ config.author | length }}">{{ config.author | replace(from=" ", to="&nbsp;") | safe }}</h1>
+      <h1 data-scramble>{{ config.author | replace(from=" ", to="&nbsp;") | safe }}</h1>
       <p>{{ section.extra.role }}</p>
     </hgroup>
     <div class="hero_bot">{{ section.content | safe }}</div>
